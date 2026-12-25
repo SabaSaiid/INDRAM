@@ -22,6 +22,10 @@ changes happened, and a section is corrected in place when a later change supers
 | are showing a confidence score | Sections **2–4**: coverage, and what each receipt factor reports |
 | want to know what never to mock | The last section, *Things that are not coming* |
 
+### RESQVERSE Patna City Twin
+
+The `/resqverse` workspace uses [`GET /api/resqverse/hazards`](api-contract.md#resqverse-hazard-snapshot) for public alerts, observations and model context. The `sources` array drives the status drawer. Use the provided geometry type directly and keep nullable geometries off the map. The cached city and local exercises run independently of the live API. [RESQVERSE workspace guide](../frontend/docs/resqverse.md)
+
 ### History of backend-side changes to `frontend/`
 
 Until 20 Sep `frontend/` was never touched from the backend side. Since 21 Sep it has been, on

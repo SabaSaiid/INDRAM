@@ -21,7 +21,7 @@ import { useThemeTokens } from '@/lib/useThemeTokens';
 
 export type DistributionTab = 'hazard' | 'severity';
 export type TimeRangeFilter = '24h' | '7d' | 'all';
-/** What is being grouped: INDRA's own events, or official warnings in force. */
+/** What is being grouped: INDRAM's own events, or official warnings in force. */
 export type DistributionSource = 'events' | 'warnings';
 
 interface EventDistributionChartProps {
@@ -48,7 +48,7 @@ export default function EventDistributionChart({
   const [loaded, setLoaded] = useState(false);
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const { subscribe } = useIndraWebSocket();
-  // The panel grouped INDRA events only, so on a day without citizen reports
+  // The panel grouped INDRAM events only, so on a day without citizen reports
   // it was an empty ring beside a map full of official warnings. It can now
   // group either, and says which it is showing. With no events it opens on the
   // warnings, once; after that the operator's choice stands.
@@ -162,7 +162,7 @@ export default function EventDistributionChart({
             key={src}
             type="button"
             onClick={() => chooseSource(src)}
-            title={src === 'events' ? 'Events INDRA formed from reports' : 'Official warnings in force (IMD, CWC, SDMA via SACHET)'}
+            title={src === 'events' ? 'Events INDRAM formed from reports' : 'Official warnings in force (IMD, CWC, SDMA via SACHET)'}
             className={cn(
               'px-1.5 py-0.5 rounded transition-colors cursor-pointer',
               source === src ? 'bg-white text-[#1B2432] font-bold shadow-xs' : 'text-[#7A8599] hover:text-[#1B2432]'

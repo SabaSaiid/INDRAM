@@ -1244,6 +1244,14 @@ demonstration. Until 20 Sep an empty database answered `GET /api/events` with a 
 
 ---
 
+## RESQVERSE hazard snapshot
+
+`GET /api/resqverse/hazards?scope=patna&days=7` is a public, read-only snapshot for the City Twin. It accepts `patna`, `region` (100 km), `bihar`, `india`, or `global` and time windows `1`, `7`, or `30` days. It uses the existing SACHET store plus bounded public provider responses and carries no citizen report fields.
+
+The response includes `scope`, `days`, `generated_at`, up to 300 `events`, the full `events_matched` count, `sources` and nullable `forecast` context. Each event retains source and record IDs, hazard and data-class fields, original severity and timing, nullable source GeoJSON, scope rationale, freshness and provider metadata. Nullable `map_focus` is a point for camera navigation derived from the intersection with the study area. It never represents an incident or alert footprint.
+
+Source rows report `CONNECTED`, `CONNECTED_NO_MATCHING_EVENTS`, `STALE`, `NEEDS_CREDENTIALS`, `NOT_CONFIGURED`, `UNAVAILABLE` or `ERROR`, with nullable last-success and event times, record counts, reference-only flag and sanitized diagnostic text. Source failures are represented per provider so the others remain readable. Previously fetched records from a failed read are marked stale. Open-Meteo has forecast model time and values, and produces zero hazard events.
+
 ## When you add an endpoint
 
 1. Put the contract here in the same shape, before merging.

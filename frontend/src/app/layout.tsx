@@ -7,9 +7,9 @@ import dynamic from 'next/dynamic';
 const IdleLockOverlay = dynamic(() => import('@/components/IdleLockOverlay'), { ssr: false });
 
 export const metadata: Metadata = {
-  title: 'INDRAM — National Weather Intelligence Platform',
+  title: 'INDRAM — Intelligent National Disaster & Weather Platform',
   description:
-    'Real-time weather intelligence and disaster monitoring platform for India. Verified insights, citizen reports, and multi-source event correlation.',
+    'INDRAM (Intelligent National Disaster & Weather Platform) provides real-time weather intelligence and multi-hazard disaster monitoring for India.',
   keywords: [
     'weather',
     'disaster management',

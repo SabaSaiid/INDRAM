@@ -72,7 +72,8 @@ def _km(lat1: float, lng1: float, lat2: float, lng2: float) -> float:
 
 def _day(ts: datetime) -> str:
     """"23 Sep 2026", in Indian time, as a nodal officer reads a date."""
-    return ts.astimezone(IST).strftime("%-d %b %Y")
+    local = ts.astimezone(IST)
+    return f"{local.day} {local:%b %Y}"
 
 
 def span_words(delta: timedelta) -> str:

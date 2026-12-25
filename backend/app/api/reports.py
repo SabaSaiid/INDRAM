@@ -273,9 +273,10 @@ async def list_recent_reports(
                     "at a district or state, or not at all (lat/lng null)",
     ),
     db: AsyncSession = Depends(get_db),
+    operator: TokenData = Depends(require_roles("ANALYST", "COMMANDER", "ADMIN")),
 ):
     """
-    Citizen reports with coordinates, for the field-reports map layer.
+    Restricted raw citizen reports with coordinates for the operator field-reports layer.
 
     Since Phase 2, `raw_reports` also holds Mastodon posts and news headlines,
     most of them placed only at a district's or state's centroid, or not at
@@ -311,7 +312,7 @@ async def list_recent_reports(
 
     # The event's code comes along so the Field Reports page can say which
     # event a report joined. The docket does not: it is the citizen's
-    # credential for GET /track, and this list is open.
+    # credential for GET /track. Raw access is operator-only.
     query = text(f"""
         SELECT r.id, r.source_type, r.raw_text, r.latitude, r.longitude,
                r.district, r.state, r.created_at, r.event_id, r.duplicate_of, r.analysis,
@@ -328,11 +329,18 @@ async def list_recent_reports(
     try:
         rows = (await db.execute(query, {"limit": limit, "hours": hours})).fetchall()
         # Phase 5: what media each report carries, as ids and kinds. Never a
-        # URL: this list is open; pictures come from POST /api/media/signed-urls.
+        # URL: this restricted list only carries media ids and kinds; originals
+        # remain behind POST /api/media/signed-urls and its separate audit.
         from app.api.media import media_counts
 
         media = await media_counts(db, [r[0] for r in rows])
         no_media = {"media_count": 0, "media_kinds": [], "media_ids": [], "media_flags": []}
+        logger.info(
+            "Authorized recent report list access operator=%s role=%s rows=%d",
+            operator.operator_id or operator.sub,
+            operator.role,
+            len(rows),
+        )
         return [
             {
                 "id": str(r[0]),

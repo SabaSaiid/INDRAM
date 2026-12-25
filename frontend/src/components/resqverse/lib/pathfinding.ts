@@ -1,6 +1,6 @@
 import type { RoadEdge, RoadNode, RouteResult } from './simulationTypes';
 
-/** Deterministic Dijkstra for the small, weighted road graph used by RESQVERSE. */
+/** Deterministic shortest path with edge length as cost and straight-line distance as a lower bound. */
 export function findRoute(
   nodes: RoadNode[],
   edges: RoadEdge[],
@@ -17,11 +17,21 @@ export function findRoute(
     return { found: true, nodeIds: [startId], edgeIds: [], distanceMeters: 0, etaMinutes: 0 };
   }
 
+  const destination = nodeById.get(destinationId)!;
+  // The legacy exercise uses a different scale. Bound the heuristic by every
+  // edge's cost per coordinate unit so it remains admissible on both graphs.
+  let scale = 1;
   const adjacency = new Map<string, Array<{ to: string; edge: RoadEdge }>>();
   nodes.forEach((node) => adjacency.set(node.id, []));
   edges.forEach((edge) => {
-    adjacency.get(edge.from)?.push({ to: edge.to, edge });
-    adjacency.get(edge.to)?.push({ to: edge.from, edge });
+    if (edge.direction !== 'reverse') adjacency.get(edge.from)?.push({ to: edge.to, edge });
+    if (edge.direction !== 'forward') adjacency.get(edge.to)?.push({ to: edge.from, edge });
+    const from = nodeById.get(edge.from);
+    const to = nodeById.get(edge.to);
+    if (from && to) {
+      const extent = Math.hypot(to.x - from.x, to.z - from.z);
+      if (extent > 0) scale = Math.min(scale, edge.lengthMeters / extent);
+    }
   });
   adjacency.forEach((list) => list.sort((a, b) => a.edge.id.localeCompare(b.edge.id)));
 
@@ -34,7 +44,7 @@ export function findRoute(
     let current: string | null = null;
     let best = Number.POSITIVE_INFINITY;
     for (const node of nodes) {
-      const candidate = distances.get(node.id) ?? Number.POSITIVE_INFINITY;
+      const candidate = (distances.get(node.id) ?? Number.POSITIVE_INFINITY) + scale * Math.hypot(destination.x - node.x, destination.z - node.z);
       if (!visited.has(node.id) && candidate < best) {
         best = candidate;
         current = node.id;
@@ -46,7 +56,7 @@ export function findRoute(
 
     for (const neighbour of adjacency.get(current) ?? []) {
       if (visited.has(neighbour.to) || closedEdgeIds.has(neighbour.edge.id)) continue;
-      const candidate = best + neighbour.edge.lengthMeters;
+      const candidate = distances.get(current)! + neighbour.edge.lengthMeters;
       if (candidate < (distances.get(neighbour.to) ?? Number.POSITIVE_INFINITY)) {
         distances.set(neighbour.to, candidate);
         previous.set(neighbour.to, { nodeId: current, edgeId: neighbour.edge.id });

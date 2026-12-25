@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * INDRA Platform — Admin Perspective Banner
+ * INDRAM Platform — Admin Perspective Banner
  *
  * Rendered at the very top of the viewport whenever an Admin is simulating
  * another role. Always visible, always one-click escapable, so the operator

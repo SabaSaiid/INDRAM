@@ -26,7 +26,7 @@ whether the audit trail can be edited, should find the answer here without havin
 
 | Bug | Sev | Layer | Summary |
 |---|:-:|---|---|
-| BUG-124 | S2 | 8a | `GET /api/reports/recent` is open and returns citizen text and exact coordinates. **Seen live on 29 Sep:** the Field Reports page shows a citizen's text and `25.5941, 85.1376` to a visitor who is not signed in. Gating it needs a dashboard change (handover §24) |
+| BUG-124 | S2 | 8a | Raw recent report access is now restricted to authorized operators; implementation evidence is recorded in `docs/INDRAM_IMPLEMENTATION_STATUS.md`. |
 | BUG-132 | S3 | 5 | The heatmap draws only GPS-placed reports, so with no citizen report in 7 days it is empty on the live site. Needs a decision |
 | BUG-128 | S3 | 6 | An event whose every report is withdrawn keeps its last score. Needs a decision |
 | BUG-123 | S3 | 7 | A withdrawn report's text stays in the lake's raw copy of the report stream |
@@ -1987,15 +1987,17 @@ and nothing rewrites those. Expected: a withdrawal removes the text everywhere I
 Fix options: rewrite the affected lake objects from a withdrawal queue, or keep the lake's report
 stream for a bounded time. Until then the withdrawal's own docstring and the privacy notes say so.
 
-### BUG-124 — `GET /api/reports/recent` is open and returns citizen report text and exact coordinates
-**S2** · Layer 8a · **`OPEN`** · Found by: the citizen website plan (`webpage.MD` §13), 27 Sep; recorded 28 Sep
+### BUG-124 - `GET /api/reports/recent` exposed citizen report text and exact coordinates
+**S2** | Layer 8a | **FIXED IN WORKTREE (uncommitted)** | Found 27 Sep 2026; access remediation evidence below.
 
-The Field Reports layer is fed by an unauthenticated route that returns each citizen report's text
+Original finding (historical): the Field Reports layer was fed by an unauthenticated route that returned each citizen report's text
 (first 300 characters) and GPS position. Tolerable while the only reports were the team's own test
 submissions; not once real citizens report from the public site. Phase 5 keeps media URLs out of it
 (ids only) but does not change the text or the coordinates, because the dashboard reads them without
 a token. Needs a decision with the frontend owner before the citizen site goes live: put the route
 behind sign-in (the dashboard already has a session) or coarsen what it returns to anyone.
+
+**INDRAM Phase 1 resolution (2026-12-25):** `GET /api/reports/recent` now requires ANALYST, COMMANDER or ADMIN. Anonymous, CITIZEN and FIELD_RESPONDER access is denied before the database query. The existing frontend uses its authenticated request helper. Tests verify authorized responses remain available and access logs exclude report text and exact coordinates: `backend/tests/test_reports_recent_access.py`. Work is uncommitted.
 
 ### BUG-125 — A rate limit of 0 answered 500 instead of 429
 **S3** · Layer 8a · **`FIXED`** (`412acd0`) · Found by: the Phase 5 testing pass, T8, 28 Sep

@@ -469,7 +469,7 @@ export default function RecentEventsList({
             ) : connected ? (
               t('chart.live_from_api')
             ) : (
-              'From the INDRA API · updates paused'
+              'From the INDRAM API · updates paused'
             )}
           </span>
         </div>

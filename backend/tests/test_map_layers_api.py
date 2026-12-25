@@ -21,8 +21,16 @@ from sqlalchemy import text
 from tests.conftest import wipe_event_tables
 
 from app.core.database import async_session
+from app.core.security import create_access_token
 
 pytestmark = pytest.mark.integration
+
+
+def _analyst_headers():
+    token = create_access_token(
+        {"sub": "analyst", "role": "ANALYST", "agency": "TEST", "operator_id": "OP-ANL-001"}
+    )
+    return {"Authorization": f"Bearer {token}"}
 
 
 @pytest_asyncio.fixture
@@ -70,7 +78,7 @@ class TestFieldReportsLayer:
         await _insert_report(clean_db, 25.5941, 85.1376, "Water rising near the underpass")
         await clean_db.commit()
 
-        rows = (await api.get("/api/reports/recent?hours=720")).json()
+        rows = (await api.get("/api/reports/recent?hours=720", headers=_analyst_headers())).json()
         assert len(rows) == 1
         assert rows[0]["district"] == "Patna"
         assert rows[0]["state"] == "Bihar"
@@ -88,7 +96,7 @@ class TestFieldReportsLayer:
         )
         await clean_db.commit()
 
-        rows = (await api.get("/api/reports/recent?hours=720")).json()
+        rows = (await api.get("/api/reports/recent?hours=720", headers=_analyst_headers())).json()
         assert [r["id"] for r in rows] == [str(original)]
 
     async def test_reports_already_on_the_map_as_an_event_are_not_drawn_twice(
@@ -110,18 +118,18 @@ class TestFieldReportsLayer:
         unfused = await _insert_report(clean_db, 25.5942, 85.1377, "Unfused report")
         await clean_db.commit()
 
-        rows = (await api.get("/api/reports/recent?hours=720")).json()
+        rows = (await api.get("/api/reports/recent?hours=720", headers=_analyst_headers())).json()
         assert [r["id"] for r in rows] == [str(unfused)]
 
         # ...but they are reachable when explicitly asked for.
         everything = (
-            await api.get("/api/reports/recent?hours=720&unfused_only=false")
+            await api.get("/api/reports/recent?hours=720&unfused_only=false", headers=_analyst_headers())
         ).json()
         assert len(everything) == 2
 
     async def test_an_empty_layer_is_an_empty_list_not_demo_data(self, api, clean_db):
         await clean_db.commit()
-        rows = (await api.get("/api/reports/recent?hours=720")).json()
+        rows = (await api.get("/api/reports/recent?hours=720", headers=_analyst_headers())).json()
         assert rows == []
 
 

@@ -18,6 +18,7 @@ import pytest
 import pytest_asyncio
 
 from app.core.database import get_db
+from app.core.security import create_access_token
 
 LIST_ENDPOINTS = [
     "/api/events",
@@ -44,6 +45,13 @@ KPI_KEYS = {
 }
 
 APP_DIR = Path(__file__).resolve().parents[1] / "app"
+
+
+def _analyst_headers():
+    token = create_access_token(
+        {"sub": "analyst", "role": "ANALYST", "agency": "TEST", "operator_id": "OP-ANL-001"}
+    )
+    return {"Authorization": f"Bearer {token}"}
 
 
 class _EmptyResult:
@@ -129,7 +137,8 @@ async def test_empty_db_returns_nothing_invented(empty_api, caplog, path):
     if path == "/api/reports/trend":
         pytest.skip("trend's generate_series always yields rows; its fallback is DB-error only")
 
-    r = await empty_api.get(path)
+    headers = _analyst_headers() if path == "/api/reports/recent" else None
+    r = await empty_api.get(path, headers=headers)
 
     assert r.status_code == 200
     assert _is_empty(path, r.json()), r.json()
@@ -140,7 +149,8 @@ async def test_empty_db_returns_nothing_invented(empty_api, caplog, path):
 
 @pytest.mark.parametrize("path", LIST_ENDPOINTS)
 async def test_db_error_is_503_not_fake_success(broken_api, caplog, path):
-    r = await broken_api.get(path)
+    headers = _analyst_headers() if path == "/api/reports/recent" else None
+    r = await broken_api.get(path, headers=headers)
 
     assert r.status_code == 503
     assert r.json() == {"detail": "Database unavailable"}

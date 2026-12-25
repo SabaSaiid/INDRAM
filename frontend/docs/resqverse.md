@@ -1,48 +1,37 @@
-# RESQVERSE — 3D Disaster Response & Scenario Planning
+# RESQVERSE · Patna City Twin
 
-RESQVERSE is a first-party INDRA workspace at `/resqverse`. It adds a close-range operational scene and a deterministic flood-response scenario without replacing INDRA's national live map or creating a second event pipeline.
+RESQVERSE runs at `/resqverse` inside the INDRA shell. It renders a cached OpenStreetMap study area, reads public hazard records through the existing FastAPI application, and supports local response exercises.
 
 ## Run
 
-From `frontend/`:
+From `frontend/` on Windows, run `npm.cmd ci --ignore-scripts`, `npm.cmd run build`, and `npm.cmd run start`. During development, `npm.cmd exec -- next dev` starts Next directly without the repository’s Unix-specific `predev` script. Open `http://localhost:3000/resqverse`.
 
-```bash
-npm install
-npm run dev
-```
+The city twin and exercises use same-origin assets and work with the local frontend server offline. Live Data uses `NEXT_PUBLIC_API_BASE_URL` from the existing INDRA API client. For SACHET, start the existing backend with PostGIS, apply `alembic upgrade head` from `backend/`, and keep its SACHET poller enabled. GDACS, USGS and Open-Meteo require outbound HTTPS on the server.
 
-Open `http://localhost:3000/resqverse`.
+## City data
 
-The scenario mode runs entirely from locally embedded deterministic fixtures. It does not need the INDRA backend, Redis, a database, external data services or a paid AI API. Live INDRA mode reuses `fetchEvents`, `fetchEventDetail` and the shared `useIndraWebSocket()` subscription; it does not substitute sample events when the API is empty or unavailable.
+The configured rectangle defines the Patna Central Study Area. The manifest in `frontend/public/resqverse/patna.json` contains the extraction time, source timestamp, provider, exact query, bounds, attribution, checksum and per-layer counts. Original IDs and tags remain with the geometry. Extracted ways may extend past the study bounding box. The renderer clips the display at the study boundary, and the road graph admits only segments whose source endpoints lie inside it.
 
-## Data provenance
+The source cache is `data/geospatial/patna/overpass.json.gz`. `python scripts/fetch_patna_osm.py` uses the cache by default. Use `--rebuild` to regenerate the browser file locally and `--refresh` to fetch a new snapshot. The importer supports `--bounds WEST SOUTH EAST NORTH` and `--provider` for a bounded refresh. Restart the backend after changing the asset extent so its scope filter reads the new manifest.
 
-- **Scenario Simulation:** all terrain, road geometry, structures and response assets are deterministic synthetic fixtures. The interface permanently labels this mode `SIMULATION · SYNTHETIC DATA · NOT LIVE FIELD CONDITIONS`.
-- **Live INDRA:** event identity, code, severity, verification state, review state, confidence, coordinates, optional boundary geometry and verification receipt are read from the existing API helpers. No synthetic event or replacement boundary is generated. The live scene shows a coordinate frame and only the selected event's supplied point/boundary; it does not invent terrain or response assets.
-- Assigning a response asset changes only the local simulation state. It is not a real dispatch.
+Geometry is projected to a local equirectangular plane in metres, with longitude scaled by the cosine of the asset origin latitude. Three.js uses east as `+X` and south as `+Z`. The default origin is `85.1725° E, 25.6255° N`. The national and state views use the repo’s simplified geographic context boundary dataset. It supplies no warning footprints.
 
-## Simulation model
+Global context uses the cached public-domain 1:110m Natural Earth land polygons from the Natural Earth vector repository tag `v5.1.2`. [Natural Earth land layer](https://www.naturalearthdata.com/downloads/110m-physical-vectors/110m-land/) · [Natural Earth terms](https://www.naturalearthdata.com/about/terms-of-use/)
 
-`src/components/resqverse/lib/floodModel.ts` creates a fixed 32 × 26 procedural elevation grid. The simplified flood algorithm starts from a fixed river-source mask and uses breadth-first connectivity: a cell becomes inundated only when its synthetic elevation is at or below the selected water surface and it is connected to a river-source cell. Increasing the water level cannot reduce the inundated-cell set.
+Tagged heights supply the nominal building dimensions. Buildings with levels use an estimated 3 m per level, and other footprints use estimates of 8 m or 3 m for sheds. The 3D map scales building heights by five for legibility and labels the scale on-screen. The scene uses a flat base and partial OSM building coverage. The OpenStreetMap layers and extract are available under ODbL 1.0. [OpenStreetMap contributors and licence](https://www.openstreetmap.org/copyright)
 
-Road closures are derived by sampling the same inundation grid along graph edges. Two designated raised crossings remain open as illustrative bridges. This is a threshold-and-connectivity approximation, not a hydraulic solver. It does not model flow velocity, real depth, water volume, structural damage, population, casualties or operational warnings.
+## Live hazard records
 
-`src/components/resqverse/lib/pathfinding.ts` runs deterministic Dijkstra over the local weighted road graph. The baseline path ignores flood closures; the safe path excludes closed edges. Route length is based on illustrative edge lengths and ETA uses an assumed 24 km/h average speed. Both values are simulation estimates.
+`GET /api/resqverse/hazards` reads official warnings from SACHET’s existing store. It also aggregates GDACS model-derived events and USGS earthquake observations using bounded server-side caches. Open-Meteo supplies forecast context only. IMD and FIRMS show the credential requirement, and CWC, INCOIS and NCS link to official web references. District-only warnings remain in the feed as text and metadata. CAP circles use the source centre and radius, with a 96-vertex geodesic display ring. A missing or invalid geometry produces no map layer. Off-city events can be explored in the geographic context view.
 
-## Rendering and compatibility
+## Response plans and exercises
 
-The 3D scene is loaded client-side with `ssr: false`. It currently uses a small dependency-free WebGL 1 renderer with procedural geometry rather than Three.js. This preserves the existing React 18 / Next.js 14 dependency set and avoids introducing an uninstalled package: registry access was unavailable in the implementation environment. If WebGL is unavailable, an explicit fallback is shown while the surrounding controls and computed metrics remain usable.
+- The road graph joins only shared OSM node IDs and observes mapped direction and restricted motor access tags. It keeps bridges and tunnels explicit. Facilities snap to a valid graph node within 120 m. Snap candidates crossing mapped water are excluded. OSM turn restrictions, every barrier type and current traffic are outside this graph’s coverage.
+- A* minimizes distance and estimates travel time using an assumed 24 km/h. Live Data offers a reference route. Real-time closure verification is unavailable. Scenario Lab lets the operator close a segment of the baseline and compare the resulting route. The selected segment reroute or no-access state updates immediately.
+- The flood exercise reuses threshold-and-connectivity logic on a synthetic terrain grid seeded by OSM Ganga water cells. Simulated wet land cells close sampled, non-bridge road segments. The fire exercise supplies a synthetic point at the selected destination and supports manual exercise closures. The local scenario tracks allocation of `SIM UNIT 01` and clears the assignment if the planned exercise route becomes unreachable.
 
-The renderer has orbit, pan, zoom and reset-camera controls; scene layers are independently switchable. It uses bounded geometry and no remote 3D model downloads. The page also honours reduced-motion expectations by avoiding continuous camera movement or animation loops.
+## Guided demo
 
-## Verification
+The 90-second control opens the city, switches to live India records, reviews source health, computes a route in Scenario Lab, increases the exercise water level, then returns to Live Data. `Next step` advances the active demo. Every step uses the current application state.
 
-Focused deterministic algorithm tests:
-
-```bash
-npm run test:resqverse
-```
-
-The test command uses Node's built-in test runner and TypeScript type stripping (Node 22.6+). It covers deterministic flood output, monotonic inundation, flood-derived closures, passable bridge edges, shortest path, flooded-edge rerouting, unreachable destinations and repeatability.
-
-The complete frontend lint, typecheck, Next.js production build and Playwright suite should be run in an environment with the project's npm dependencies installed. The source ZIP did not include `node_modules`, and package-registry access was unavailable during this implementation, so those checks could not be run here.
+[Build evidence and verification](../../docs/RESQVERSE_BUILD_STATUS.md)

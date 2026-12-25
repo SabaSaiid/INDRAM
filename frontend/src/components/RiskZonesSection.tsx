@@ -1231,7 +1231,7 @@ export default function RiskZonesSection() {
 
                 {/* 3. Pipeline Hash & Audit Integrity */}
                 <div className="flex items-center justify-between text-[10px] font-mono text-slate-500 pt-1 border-t border-slate-100">
-                  <span>Engine: INDRA Fusion v2.5 (Phase 25 Release)</span>
+                  <span>Engine: INDRAM Fusion v2.5 (Phase 25 Release)</span>
                   <span className="text-emerald-700 font-semibold">Integrity: SHA-256 Verified</span>
                 </div>
 

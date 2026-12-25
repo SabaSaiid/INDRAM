@@ -11,7 +11,7 @@
  * Fixes (Oct 2026):
  *  - Y-axis clipping: width=44, margin.left=12 prevents 3-digit labels being cut off.
  *  - refreshTick prop: re-fetches on global WebSocket events.
- *  - Design: aligned to INDRA warm-paper tokens (bg-[#FDFAF5], Fraunces serif).
+ *  - Design: aligned to INDRAM warm-paper tokens (bg-[#FDFAF5], Fraunces serif).
  *  - i18n: hardcoded English replaced with t('analytics.*') keys.
  */
 

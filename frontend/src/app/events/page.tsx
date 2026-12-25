@@ -48,7 +48,7 @@ function clampImpactRadius(eventId: string, eventType: string, rawKm: number | n
   const ceiling = IMPACT_RADIUS_MAX_KM[eventType] ?? IMPACT_RADIUS_DEFAULT_MAX;
   if (rawKm > ceiling) {
     console.warn(
-      `[INDRA] Event ${eventId}: impact_radius_km=${rawKm.toFixed(1)} exceeds ` +
+      `[INDRAM] Event ${eventId}: impact_radius_km=${rawKm.toFixed(1)} exceeds ` +
       `the ${ceiling} km ceiling for "${eventType}". Showing "unavailable". ` +
       `Likely a units bug upstream — check event-generation code.`
     );
@@ -297,7 +297,7 @@ export default function EventsPage() {
           ) : events.length === 0 ? (
             <div className="text-center py-16 px-4 bg-white rounded-2xl border border-slate-200">
               <p className="text-sm font-medium text-slate-700">
-                No INDRA events in {RANGES.find((r) => r.key === range)?.long}
+                No INDRAM events in {RANGES.find((r) => r.key === range)?.long}
               </p>
               <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
                 An event forms when at least two reports close together in place and time corroborate

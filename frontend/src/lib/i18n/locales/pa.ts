@@ -58,7 +58,7 @@ export const pa: TranslationDict = {
     no_events_range: 'ਇਸ ਸੀਮਾ ਵਿੱਚ ਕੋਈ ਘਟਨਾ ਨਹੀਂ',
     no_warnings_force: 'ਕੋਈ ਸਰਕਾਰੀ ਚੇਤਾਵਨੀ ਲਾਗੂ ਨਹੀਂ',
     scroll_more: 'ਹੋਰ ਦੇਖੋ',
-    live_from_api: 'INDRA API ਤੋਂ ਲਾਈਵ',
+    live_from_api: 'INDRAM API ਤੋਂ ਲਾਈਵ',
   },
   hazards: {
     URBAN_FLOOD: 'ਸ਼ਹਿਰੀ ਹੜ੍ਹ',
@@ -184,7 +184,7 @@ export const pa: TranslationDict = {
     rainfall_subtitle: 'Model rainfall at six city points (Open-Meteo, every 10 min).',
     rainfall_no_data: 'No readings in the last 48 hours',
     rainfall_note: 'Not IMD gauge readings.',
-    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRA reads them and issues none of its own.',
+    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRAM reads them and issues none of its own.',
     warnings_note: 'SACHET CAP · every 5 min',
     auto_published: 'Auto-published',
     human_approved: 'Human approved',

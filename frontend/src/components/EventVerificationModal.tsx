@@ -65,7 +65,7 @@ function clampImpactKm(eventId: string, eventType: string | null | undefined, ra
   const ceiling = IMPACT_RADIUS_MAX_KM_MODAL[eventType ?? ''] ?? IMPACT_MODAL_DEFAULT_MAX;
   if (rawKm > ceiling) {
     console.warn(
-      `[INDRA] Event ${eventId}: impact_radius_km=${rawKm.toFixed(1)} exceeds ` +
+      `[INDRAM] Event ${eventId}: impact_radius_km=${rawKm.toFixed(1)} exceeds ` +
       `the ${ceiling} km ceiling for "${eventType}". Showing "unavailable" in modal. ` +
       `Likely a units bug upstream — check event-generation code.`
     );
@@ -160,7 +160,7 @@ export default function EventVerificationModal({ eventId, onClose, onEventUpdate
           setAgencyAlertDetail(match);
         }
       } catch (err) {
-        console.warn(`[INDRA] fetch agency alert (${rawAlertId}) failed:`, err);
+        console.warn(`[INDRAM] fetch agency alert (${rawAlertId}) failed:`, err);
       }
       setLoading(false);
       return;
@@ -329,7 +329,7 @@ export default function EventVerificationModal({ eventId, onClose, onEventUpdate
                 <div className="space-y-1">
                   <h4 className="font-bold text-text">Independent Sovereign Corroboration</h4>
                   <p className="text-text-muted text-[11px] leading-relaxed">
-                    This warning was officially transmitted by state and central disaster authorities via NDMA&apos;s National CAP Gateway. It serves as external ground-truth validation for INDRA&apos;s weather models and incident detection.
+                    This warning was officially transmitted by state and central disaster authorities via NDMA&apos;s National CAP Gateway. It serves as external ground-truth validation for INDRAM&apos;s weather models and incident detection.
                   </p>
                 </div>
               </div>

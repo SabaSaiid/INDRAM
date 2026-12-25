@@ -1,0 +1,6 @@
+# Frozen ML JSON artifacts are LF-canonical source data. Keep a Windows
+# checkout from rewriting bytes before the manifest's SHA-256 check.
+app/ml/artifacts/*.json text eol=lf
+# This legacy artifact's manifest digest was produced from CRLF bytes. Keep its
+# checked-out bytes aligned with that exact digest until it is safely retired.
+app/ml/artifacts/nlp_classifier_v1.json text eol=crlf

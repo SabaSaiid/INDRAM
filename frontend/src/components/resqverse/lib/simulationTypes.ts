@@ -29,6 +29,7 @@ export interface RoadEdge {
   to: string;
   lengthMeters: number;
   bridge?: boolean;
+  direction?: 'both' | 'forward' | 'reverse';
 }
 
 export interface RouteResult {

@@ -1,12 +1,7 @@
 import type { Config } from 'tailwindcss';
 
 function withOpacity(variableName: string) {
-  return ({ opacityValue }: { opacityValue?: string }) => {
-    if (opacityValue !== undefined) {
-      return `rgb(var(${variableName}) / ${opacityValue})`;
-    }
-    return `rgb(var(${variableName}))`;
-  };
+  return `rgb(var(${variableName}) / <alpha-value>)`;
 }
 
 const config: Config = {

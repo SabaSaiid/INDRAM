@@ -121,6 +121,16 @@ async def test_index_failure_is_none_not_an_exception():
         assert await fetch_index(c) is None
 
 
+async def test_index_html_is_an_unavailable_feed():
+    def handler(request):
+        assert 'application/rss+xml' in request.headers['Accept']
+        return httpx.Response(200, headers={'Content-Type': 'text/html'}, content=b'<html>RSS view</html>')
+
+    async with _client(handler) as c:
+        assert await fetch_index(c) is None
+    assert sachet_poller.last_tick_error == 'SACHET RSS endpoint returned HTML in place of XML'
+
+
 # ── A tick, against the real table ─────────────────────────────────────────
 
 @pytest_asyncio.fixture

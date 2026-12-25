@@ -89,13 +89,13 @@ async def test_withdrawing_twice_answers_the_same_and_changes_nothing(api, db, s
     assert len(ledger) == 1
 
 
-async def test_the_docket_answers_withdrawn_and_the_lists_drop_it(api, db, salted, fake_store):
+async def test_the_docket_answers_withdrawn_and_the_lists_drop_it(api, db, salted, fake_store, tokens):
     report = await filed(api, 1)
     await filed(api, 2)
     await withdraw(api, report["docket"])
     track = await api.get(f"/api/reports/track/{report['docket']}")
     assert track.status_code == 200 and track.json()["status"] == "withdrawn"
-    ids = [x["id"] for x in (await api.get("/api/reports/recent")).json()]
+    ids = [x["id"] for x in (await api.get("/api/reports/recent", headers=tokens["analyst"])).json()]
     assert report["id"] not in ids and len(ids) == 1
     # And no more media can be attached to it.
     r = await api.post("/api/media/uploads", json={"docket": report["docket"], "mime": "image/jpeg",

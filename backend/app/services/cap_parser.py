@@ -34,6 +34,7 @@ Three details that are easy to get wrong:
 """
 
 import logging
+import math
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -118,6 +119,7 @@ class CapAlert:
     area_desc: Optional[str] = None
     polygon_url: Optional[str] = None
     district_codes: List[str] = field(default_factory=list)
+    resqverse_cap: dict = field(default_factory=dict)
 
 
 def parse_datetime(value: Optional[str]) -> Optional[datetime]:
@@ -224,6 +226,8 @@ def parse_cap_alert(payload: bytes) -> Optional[CapAlert]:
         status=_text(root, "status"),
         msg_type=_text(root, "msgType"),
     )
+    references = [part.split(',') for part in (_text(root, 'references') or '').split()]
+    alert.resqverse_cap = {'scope': _text(root, 'scope'), 'references': [part for part in references if len(part) == 3]}
 
     if info is None:
         logger.warning(f"CAP {identifier} has no <info> block")
@@ -241,7 +245,9 @@ def parse_cap_alert(payload: bytes) -> Optional[CapAlert]:
     alert.expires_at = parse_datetime(_text(info, "expires"))
     alert.headline = _text(info, "headline")
     alert.description = _text(info, "description")
-    alert.area_desc = _text(info, "areaDesc")
+    areas = [value for node in info.iter() if _local(node.tag) == 'areaDesc' and (value := _text(node, 'areaDesc'))]
+    alert.area_desc = '; '.join(dict.fromkeys(areas)) or None
+    alert.resqverse_cap.update(web=_text(info, 'web'), instruction=_text(info, 'instruction'), **inline_geometry(info))
 
     if raw_severity and alert.severity is None and raw_severity != "Unknown":
         logger.warning(f"CAP {identifier} has unrecognised severity {raw_severity!r}")
@@ -266,7 +272,56 @@ def parse_cap_alert(payload: bytes) -> Optional[CapAlert]:
     return alert
 
 
-def parse_polygon_points(payload: bytes) -> List[Tuple[float, float]]:
+def inline_geometry(info) -> dict:
+    from app.services.resqverse_events import clean_geometry
+
+    polygons, circles = [], []
+    malformed = False
+    for node in info.iter():
+        kind = _local(node.tag)
+        if kind not in ('polygon', 'circle'):
+            continue
+        try:
+            tokens = (node.text or '').split()
+            if kind == 'polygon':
+                if len(tokens) > 16000:
+                    raise ValueError('CAP polygon exceeds the inline geometry limit')
+                ring = []
+                for token in tokens:
+                    lat, lon = map(float, token.split(','))
+                    ring.append([lon, lat])
+            else:
+                centre, distance = tokens
+                lat, lon = map(float, centre.split(','))
+                radius_km = float(distance)
+                if not (-90 < lat < 90 and -180 <= lon <= 180 and 0 < radius_km <= 10000):
+                    raise ValueError('invalid CAP circle')
+                phi = math.radians(lat)
+                angle = radius_km / 6371.0088
+                ring = []
+                longitudes = []
+                for index in range(96):
+                    bearing = 2 * math.pi * index / 96
+                    latitude = math.asin(math.sin(phi) * math.cos(angle) + math.cos(phi) * math.sin(angle) * math.cos(bearing))
+                    longitude = lon + math.degrees(math.atan2(math.sin(bearing) * math.sin(angle) * math.cos(phi), math.cos(angle) - math.sin(phi) * math.sin(latitude)))
+                    longitudes.append(longitude)
+                    ring.append([(longitude + 180) % 360 - 180, math.degrees(latitude)])
+                if min(longitudes) < -180 or max(longitudes) > 180:
+                    raise ValueError('CAP circle crosses the antimeridian')
+                ring.append(ring[0])
+            polygon = clean_geometry({'type': 'Polygon', 'coordinates': [ring]})
+            if polygon is None:
+                raise ValueError('invalid CAP footprint')
+            polygons.append(polygon)
+            if kind == 'circle':
+                circles.append({'centre': [lon, lat], 'radius_km': radius_km})
+        except (ValueError, TypeError, OverflowError):
+            malformed = True
+    geometry = polygons[0] if len(polygons) == 1 else {'type': 'GeometryCollection', 'geometries': polygons} if polygons else None
+    return {'geometry': geometry, 'circles': circles, 'geometry_error': 'Some inline CAP geometry was invalid or unsupported.' if malformed else None}
+
+
+def parse_polygon_points(payload: bytes, *, strict: bool = False) -> List[Tuple[float, float]]:
     """
     The polygon document → `[(lat, lng), …]` in CAP's own order, unswapped.
 
@@ -287,11 +342,17 @@ def parse_polygon_points(payload: bytes) -> List[Tuple[float, float]]:
         for pair in node.text.split():
             parts = pair.split(",")
             if len(parts) != 2:
+                if strict:
+                    return []
                 continue
             try:
                 lat, lng = float(parts[0]), float(parts[1])
             except ValueError:
+                if strict:
+                    return []
                 continue
+            if strict and not (-90 <= lat <= 90 and -180 <= lng <= 180):
+                return []
             points.append((lat, lng))
         if points:
             # First ring only. A CAP <area> may repeat <polygon>, but the schema

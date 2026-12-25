@@ -6,7 +6,6 @@ No model discovery, download, or external inference is performed here.
 
 from __future__ import annotations
 
-import hashlib
 from datetime import datetime
 from pathlib import Path
 from typing import Literal
@@ -16,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from app.ml.config import (
     DEFAULT_ANOMALY_DETECTION_CONFIG,
     AnomalyDetectionConfig,
+    file_sha256,
     local_only_path,
     validate_artifact_manifest,
     validate_artifact_metadata,
@@ -68,14 +68,6 @@ class AnomalyArtifactProvenance(BaseModel):
         return self
 
 
-def _sha256(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for chunk in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
 def authorize_anomaly_artifact(
     path: Path | str,
     provenance: AnomalyArtifactProvenance | None,
@@ -116,7 +108,7 @@ def authorize_anomaly_artifact(
     if len(candidates) != 1:
         raise ValueError("unknown anomaly artifact or ambiguous manifest entry")
     metadata = candidates[0]
-    digest = _sha256(artifact_path)
+    digest = file_sha256(artifact_path)
     checks = {
         "artifact provenance hash": digest.casefold()
         == provenance.artifact_hash.casefold(),

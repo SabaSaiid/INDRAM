@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import json
 import hashlib
+import json
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Literal
@@ -314,13 +314,44 @@ def local_only_path(path: Path | str, *, description: str = "artifacts") -> Path
 
 
 def file_sha256(path: Path) -> str:
-    """Hash a local file without loading the whole artifact into memory."""
+    """Hash a local file, accepting only its exact manifest newline variant.
 
+    Frozen JSON model artifacts predate one repository-wide newline policy.
+    Their manifests therefore contain both LF and CRLF digests. Prefer the
+    exact byte digest. If it differs, accept CRLF-to-LF canonical bytes only
+    when that digest exactly matches the artifact's local manifest entry.
+    Changed JSON content still returns its unmatched digest and fails the
+    caller's manifest comparison. Binary and non-artifact files stay byte-exact.
+    """
+
+    path = Path(path)
     digest = hashlib.sha256()
     with path.open("rb") as handle:
         for chunk in iter(lambda: handle.read(1024 * 1024), b""):
             digest.update(chunk)
-    return digest.hexdigest()
+    actual = digest.hexdigest()
+
+    if (
+        path.suffix.casefold() == ".json"
+        and path.name != "manifest.json"
+        and path.parent.name == "artifacts"
+        and path.parent.parent.name == "ml"
+    ):
+        try:
+            entries = json.loads((path.parent / "manifest.json").read_text(encoding="utf-8"))
+            expected = next(
+                item["sha256"]
+                for item in entries["artifacts"]
+                if item["artifact_name"] == path.name
+            )
+        except (OSError, KeyError, StopIteration, TypeError, json.JSONDecodeError):
+            return actual
+        if actual.casefold() == expected.casefold():
+            return actual
+        canonical = hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+        if canonical.casefold() == expected.casefold():
+            return canonical
+    return actual
 
 
 @lru_cache()

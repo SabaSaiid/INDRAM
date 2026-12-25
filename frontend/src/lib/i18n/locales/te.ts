@@ -58,7 +58,7 @@ export const te: TranslationDict = {
     no_events_range: 'ఈ పరిధిలో సంఘటనలు లేవు',
     no_warnings_force: 'అమలులో అధికారిక హెచ్చరికలు లేవు',
     scroll_more: 'మరింత చూడండి',
-    live_from_api: 'INDRA API నుండి లైవ్',
+    live_from_api: 'INDRAM API నుండి లైవ్',
   },
   hazards: {
     URBAN_FLOOD: 'పట్టణ వరదలు',
@@ -184,7 +184,7 @@ export const te: TranslationDict = {
     rainfall_subtitle: 'Model rainfall at six city points (Open-Meteo, every 10 min).',
     rainfall_no_data: 'No readings in the last 48 hours',
     rainfall_note: 'Not IMD gauge readings.',
-    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRA reads them and issues none of its own.',
+    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRAM reads them and issues none of its own.',
     warnings_note: 'SACHET CAP · every 5 min',
     auto_published: 'Auto-published',
     human_approved: 'Human approved',

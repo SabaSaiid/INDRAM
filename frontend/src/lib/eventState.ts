@@ -1,5 +1,5 @@
 /**
- * INDRA Platform - an event's review state, as the API sent it
+ * INDRAM Platform - an event's review state, as the API sent it
  *
  * The backend decides review_status and quadrant: it routes at 0.60 and
  * applies the severity rule itself (BUG-067), so its values are the truth to

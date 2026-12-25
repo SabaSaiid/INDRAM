@@ -157,7 +157,7 @@ export async function signIn(username: string, password: string): Promise<Sessio
       body: body.toString(),
     });
   } catch {
-    throw new Error(`Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new Error(`Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   if (res.status === 401) throw new Error('Incorrect username or password');
   if (res.status === 503) throw new Error('The backend database is unavailable. Try again shortly.');

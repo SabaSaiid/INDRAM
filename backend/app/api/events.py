@@ -26,6 +26,7 @@ from app.core.security import TokenData, require_roles
 from app.models.enums import AuditAction, EventType, ReviewStatus, Severity, SourceType, Verdict
 from app.services import audit
 from app.services.fusion_engine import FusionEngine
+from app.schemas.disaster_event import sync_review_state
 # Display label and thumbnail per event type. They live in the hazard taxonomy
 # with the rest of each type's description, so a new type is added in one place.
 from app.services.hazards import (
@@ -851,6 +852,7 @@ async def review_event(
                     "operator_id": operator_id,
                 },
             }
+        sync_review_state(receipt, new_status)
         receipt["human_review"] = human_review
 
         await db.execute(

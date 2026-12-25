@@ -91,7 +91,7 @@ export default function SignInDialog({ open, onClose, onSignedIn }: Props) {
                 <h2 id="sign-in-title" className="text-sm font-bold text-[#3C2415]">
                   Operator sign-in
                 </h2>
-                <p className="text-[10px] text-[#8C7A6B]">An account held by this INDRA backend</p>
+                <p className="text-[10px] text-[#8C7A6B]">An account held by this INDRAM backend</p>
               </div>
             </div>
             <button

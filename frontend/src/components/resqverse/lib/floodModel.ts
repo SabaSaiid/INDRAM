@@ -52,12 +52,12 @@ function neighbours(index: number): number[] {
  * Cells can flood only when below the water surface and connected to the fixed
  * river-source mask. This is intentionally not a hydraulic solver.
  */
-export function calculateFlood(waterLevel: number): FloodResult {
+export function calculateFlood(waterLevel: number, terrain: GridCell[] = TERRAIN): FloodResult {
   const level = Math.max(0, Math.min(6, Number.isFinite(waterLevel) ? waterLevel : 0));
   const flooded = new Set<number>();
   const queue: number[] = [];
 
-  for (const cell of TERRAIN) {
+  for (const cell of terrain) {
     if (cell.riverSource && cell.elevation <= level) {
       flooded.add(cell.id);
       queue.push(cell.id);
@@ -68,20 +68,20 @@ export function calculateFlood(waterLevel: number): FloodResult {
     const current = queue[head];
     for (const next of neighbours(current)) {
       if (flooded.has(next)) continue;
-      if (TERRAIN[next].elevation <= level) {
+      if (terrain[next].elevation <= level) {
         flooded.add(next);
         queue.push(next);
       }
     }
   }
 
-  const cells = TERRAIN.map((cell) => ({ ...cell, inundated: flooded.has(cell.id) }));
+  const cells = terrain.map((cell) => ({ ...cell, inundated: flooded.has(cell.id) }));
   return {
     waterLevel: level,
     cells,
     inundatedCellIds: flooded,
     inundatedCount: flooded.size,
-    inundatedPercent: (flooded.size / TERRAIN.length) * 100,
+    inundatedPercent: (flooded.size / terrain.length) * 100,
   };
 }
 

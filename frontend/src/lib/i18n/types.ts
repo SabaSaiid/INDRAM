@@ -1,5 +1,5 @@
 // frontend/src/lib/i18n/types.ts
-// Strict TypeScript interfaces for the INDRA translation system.
+// Strict TypeScript interfaces for the INDRAM translation system.
 // All language dictionaries MUST satisfy the TranslationDict interface.
 
 export type SupportedLanguage =

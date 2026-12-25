@@ -264,9 +264,9 @@ async def test_a_mastodon_attachment_is_linked_to_its_author_never_served(api, d
 
 
 @pytest.mark.integration
-async def test_the_open_report_list_carries_media_ids_never_urls(api, db, salted, fake_store):
+async def test_the_restricted_report_list_carries_media_ids_never_urls(api, db, salted, fake_store, tokens):
     uid = await _ready_photo(api)
-    r = await api.get("/api/reports/recent")
+    r = await api.get("/api/reports/recent", headers=tokens["analyst"])
     assert r.status_code == 200
     mine = [x for x in r.json() if x["media_count"]]
     assert len(mine) == 1

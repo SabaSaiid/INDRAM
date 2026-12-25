@@ -1,5 +1,5 @@
 /**
- * INDRA Platform — UI configuration
+ * INDRAM Platform — UI configuration
  *
  * Types and presentation constants only. **There is no fabricated data in this
  * file, and none may be added to it.** A component with nothing to show renders
@@ -112,7 +112,7 @@ export const navItems: NavItem[] = [
     icon: Database,
     href: '/datasets',
     section: 'intelligence',
-    description: 'The feeds INDRA reads, and what is not connected',
+    description: 'The feeds INDRAM reads, and what is not connected',
   },
 
   // Command & Roster

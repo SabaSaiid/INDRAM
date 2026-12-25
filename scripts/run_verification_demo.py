@@ -657,7 +657,8 @@ def summary_lines(a: Dict[str, Any], b: Dict[str, Any], c: Dict[str, Any]) -> Li
     else:
         b_why = "; ".join(x["rule"] for x in b["scored"]["receipt"]["contradictions"]) or "no contradiction"
     ist = timezone(timedelta(hours=5, minutes=30))
-    c_why = f"first seen {c['first_seen'].astimezone(ist).strftime('%-d %b')}; taken 14 Aug 2023"
+    first_seen = c["first_seen"].astimezone(ist)
+    c_why = f"first seen {first_seen.day} {first_seen:%b}; taken 14 Aug 2023"
     rows = [
         ("A", f"genuine {a['event_type'].replace('_', ' ').lower()}, {_place(a)}",
          a["scored"]["verdict"].value, a_why),

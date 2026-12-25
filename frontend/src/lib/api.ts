@@ -1,5 +1,5 @@
 /**
- * INDRA Platform — API Client
+ * INDRAM Platform — API Client
  *
  * **Every value returned by this module came from the backend. There are no
  * fallbacks and no invented rows.**
@@ -29,6 +29,7 @@ import {
 } from './ui-config';
 import { API_BASE } from './api-base';
 import { authHeaders, getSession, signOut } from './auth';
+import type { Days, HazardSnapshot, Scope } from '@/components/resqverse/lib/hazards';
 
 export type { FeedItem };
 export const ALERT_ENGINE_BASE = process.env.NEXT_PUBLIC_ALERT_ENGINE_BASE_URL || 'http://localhost:8001';
@@ -52,7 +53,7 @@ async function getJson<T>(path: string): Promise<T> {
   try {
     res = await fetch(`${API_BASE}${path}`, { cache: 'no-store' });
   } catch (err) {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   if (!res.ok) {
     throw new ApiError(path, res.status, `Backend returned HTTP ${res.status}`);
@@ -61,6 +62,46 @@ async function getJson<T>(path: string): Promise<T> {
     return (await res.json()) as T;
   } catch {
     throw new ApiError(path, res.status, 'Backend returned a malformed response');
+  }
+}
+
+export function fetchHazardSnapshot(scope: Scope, days: Days) {
+  return getJson<HazardSnapshot>(`/api/resqverse/hazards?${new URLSearchParams({ scope, days: String(days) })}`);
+}
+
+export interface SourceReviewQueueResult {
+  created: boolean;
+  event_id: string;
+  event_code: string;
+  review_status: string;
+  source_id: string;
+  data_class?: string;
+  freshness?: string;
+  geometry_saved?: boolean;
+}
+
+export async function queueHazardSourceForReview(provider: 'gdacs' | 'usgs', recordId: string) {
+  const path = '/api/resqverse/review-queue';
+  const response = await authedFetch(path, {
+    method: 'POST',
+    cache: 'no-store',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ provider, record_id: recordId }),
+  });
+  if (!response.ok) {
+    let detail = `Source review intake failed (HTTP ${response.status})`;
+    try {
+      const body = (await response.json()) as { detail?: string };
+      if (body.detail) detail = body.detail;
+    } catch {
+      // Keep the HTTP state when an upstream error body is not JSON.
+    }
+    throw new ApiError(path, response.status, detail);
+  }
+  try {
+    return (await response.json()) as SourceReviewQueueResult;
+  } catch {
+    throw new ApiError(path, response.status, 'Backend returned a malformed review-queue response');
   }
 }
 
@@ -88,7 +129,7 @@ async function authedFetch(path: string, init: RequestInit = {}): Promise<Respon
       headers: { ...(init.headers as Record<string, string> | undefined), ...auth },
     });
   } catch {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   if (res.status === 401 && auth.Authorization) signOut();
   return res;
@@ -132,7 +173,7 @@ export async function fetchEventDetail(eventId: string): Promise<EventDetail | n
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    console.warn(`[INDRA] fetchEventDetail(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] fetchEventDetail(${eventId}) failed:`, err);
     return null;
   }
 }
@@ -183,7 +224,7 @@ export async function fetchEventProvenance(eventId: string): Promise<ProvenanceD
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    console.warn(`[INDRA] fetchEventProvenance(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] fetchEventProvenance(${eventId}) failed:`, err);
     return null;
   }
 }
@@ -221,7 +262,7 @@ export async function reviewEvent(
     const data = await res.json();
     return { success: true, data };
   } catch (err: any) {
-    console.warn(`[INDRA] reviewEvent(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] reviewEvent(${eventId}) failed:`, err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -251,7 +292,7 @@ export async function submitCitizenReport(
     const data = await res.json();
     return { success: true, data };
   } catch (err: any) {
-    console.warn('[INDRA] submitCitizenReport failed:', err);
+    console.warn('[INDRAM] submitCitizenReport failed:', err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -287,7 +328,7 @@ export async function submitOfficialReport(
     }
     return { success: true, data: await res.json() };
   } catch (err: any) {
-    console.warn('[INDRA] submitOfficialReport failed:', err);
+    console.warn('[INDRAM] submitOfficialReport failed:', err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -509,7 +550,7 @@ export function apiEventsToMapMarkers(events: ApiEvent[]): MapMarker[] {
   return events
     .filter((ev) => {
       if (hasPlottableCoords(ev.lat, ev.lng)) return true;
-      console.warn(`[INDRA map] event ${ev.id} has no plottable coordinates (${ev.lat}, ${ev.lng}); not drawn`);
+      console.warn(`[INDRAM map] event ${ev.id} has no plottable coordinates (${ev.lat}, ${ev.lng}); not drawn`);
       return false;
     })
     .map((ev) => ({
@@ -733,7 +774,13 @@ export async function fetchFieldReports(
   unfusedOnly: boolean = true
 ): Promise<FieldReport[]> {
   const path = `/api/reports/recent?limit=${limit}&hours=${hours}&unfused_only=${unfusedOnly}`;
-  return asArray<FieldReport>(await getJson<unknown>(path), path);
+  const res = await authedFetch(path, { cache: 'no-store' });
+  if (!res.ok) throw new ApiError(path, res.status, `Backend returned HTTP ${res.status}`);
+  try {
+    return asArray<FieldReport>(await res.json(), path);
+  } catch {
+    throw new ApiError(path, res.status, 'Backend returned a malformed response');
+  }
 }
 
 /**
@@ -751,7 +798,7 @@ export function fieldReportsToMapMarkers(reports: FieldReport[]): MapMarker[] {
   return reports
     .filter((r) => {
       if (hasPlottableCoords(r.lat, r.lng)) return true;
-      console.warn(`[INDRA map] report ${r.id} has no plottable coordinates (${r.lat}, ${r.lng}); not drawn`);
+      console.warn(`[INDRAM map] report ${r.id} has no plottable coordinates (${r.lat}, ${r.lng}); not drawn`);
       return false;
     })
     .map((r) => ({
@@ -948,7 +995,7 @@ export async function fetchHealth(): Promise<HealthReport> {
   try {
     res = await fetch(`${API_BASE}${path}`, { cache: 'no-store' });
   } catch {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   try {
     return (await res.json()) as HealthReport;

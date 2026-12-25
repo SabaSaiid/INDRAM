@@ -13,7 +13,7 @@
  *  - Removed artificial max-w-[110px] cap on district names (was clipping even
  *    on 1600 px screens where plenty of space existed).
  *  - Progress bar moved to span the full district cell rather than the name td.
- *  - Design: aligned to INDRA warm-paper tokens (bg-[#FDFAF5], Fraunces serif).
+ *  - Design: aligned to INDRAM warm-paper tokens (bg-[#FDFAF5], Fraunces serif).
  *  - i18n: hardcoded English replaced with t('analytics.*') keys.
  *  - Tooltip on severity pills showing counts + percentages.
  */

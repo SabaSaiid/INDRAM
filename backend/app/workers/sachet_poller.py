@@ -70,6 +70,8 @@ USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awarenes
 
 # This feed's name in feed_status and GET /api/meta/sources.
 FEED = "sachet"
+MAX_XML_BYTES = 4_000_000
+XML_ACCEPT = 'application/rss+xml, application/xml, text/xml;q=0.9'
 
 # Why the last tick failed, or None. fetch_index answers None both for "304,
 # nothing changed" and for "unreachable", which is right for the tick's work but
@@ -101,6 +103,23 @@ def _failed(message: str) -> None:
     logger.warning(message)
 
 
+class XmlRead(NamedTuple):
+    status_code: int
+    headers: httpx.Headers
+    content: bytes
+
+
+async def _get_xml(client, url, headers):
+    async with client.stream('GET', url, headers=headers, timeout=settings.SACHET_TIMEOUT_SECONDS) as response:
+        body = bytearray()
+        if response.status_code == 200 and 'text/html' not in response.headers.get('content-type', '').lower():
+            async for chunk in response.aiter_bytes():
+                body.extend(chunk)
+                if len(body) > MAX_XML_BYTES:
+                    raise ValueError('SACHET XML exceeded the response size limit')
+        return XmlRead(response.status_code, response.headers, bytes(body))
+
+
 async def fetch_index(client: httpx.AsyncClient) -> Optional[List[RssItem]]:
     """
     The RSS index, or None when nothing changed (304) or the fetch failed.
@@ -110,16 +129,12 @@ async def fetch_index(client: httpx.AsyncClient) -> Optional[List[RssItem]]:
     """
     global _index_etag
 
-    headers = {"User-Agent": USER_AGENT}
+    headers = {"User-Agent": USER_AGENT, 'Accept': XML_ACCEPT}
     if _index_etag:
         headers["If-None-Match"] = _index_etag
 
     try:
-        resp = await client.get(
-            settings.SACHET_RSS_URL,
-            headers=headers,
-            timeout=settings.SACHET_TIMEOUT_SECONDS,
-        )
+        resp = await _get_xml(client, settings.SACHET_RSS_URL, headers)
     except Exception as e:
         _failed(f"SACHET index fetch failed: {type(e).__name__}: {e}")
         return None
@@ -129,6 +144,9 @@ async def fetch_index(client: httpx.AsyncClient) -> Optional[List[RssItem]]:
         return None
     if resp.status_code != 200:
         _failed(f"SACHET index returned HTTP {resp.status_code}")
+        return None
+    if 'text/html' in resp.headers.get('content-type', '').lower():
+        _failed('SACHET RSS endpoint returned HTML in place of XML')
         return None
 
     # Only remember the ETag once the body parsed. Storing it first would mean a
@@ -149,11 +167,7 @@ async def fetch_cap(client: httpx.AsyncClient, item: RssItem) -> Optional[CapAle
         f"{settings.SACHET_CAP_URL}?identifier={item.identifier}"
     )
     try:
-        resp = await client.get(
-            url,
-            headers={"User-Agent": USER_AGENT},
-            timeout=settings.SACHET_TIMEOUT_SECONDS,
-        )
+        resp = await _get_xml(client, url, {"User-Agent": USER_AGENT, 'Accept': XML_ACCEPT})
     except Exception as e:
         logger.warning(f"SACHET CAP fetch failed for {item.identifier}: {type(e).__name__}: {e}")
         return None
@@ -196,6 +210,7 @@ class PolygonResult(NamedTuple):
     wkt: Optional[str] = None
     thinned: bool = False
     points: Optional[int] = None
+    source_geometry: Optional[dict] = None
 
 
 ABSENT = PolygonResult("absent")
@@ -208,11 +223,7 @@ async def fetch_polygon(client: httpx.AsyncClient, alert: CapAlert) -> PolygonRe
         return ABSENT
 
     try:
-        resp = await client.get(
-            alert.polygon_url,
-            headers={"User-Agent": USER_AGENT},
-            timeout=settings.SACHET_TIMEOUT_SECONDS,
-        )
+        resp = await _get_xml(client, alert.polygon_url, {"User-Agent": USER_AGENT, 'Accept': XML_ACCEPT})
     except Exception as e:
         logger.warning(
             f"SACHET polygon fetch failed for {alert.identifier}: {type(e).__name__}: {e}"
@@ -227,11 +238,14 @@ async def fetch_polygon(client: httpx.AsyncClient, alert: CapAlert) -> PolygonRe
         )
         return FAILED
 
-    points = parse_polygon_points(resp.content)
+    points = parse_polygon_points(resp.content, strict=True)
     if not points:
         return FAILED
 
     original = len(points)
+    from app.services.resqverse_events import clean_geometry
+
+    source_geometry = clean_geometry({'type': 'Polygon', 'coordinates': [[[lng, lat] for lat, lng in points]]}) if original <= 16000 else None
     points, was_thinned = thin(points, settings.SACHET_MAX_POLYGON_POINTS)
     wkt = polygon_to_wkt(points)
     if wkt is None:
@@ -244,7 +258,7 @@ async def fetch_polygon(client: httpx.AsyncClient, alert: CapAlert) -> PolygonRe
         logger.info(
             f"SACHET polygon {alert.identifier} thinned {original} → {len(points)} points"
         )
-    return PolygonResult("ok", wkt, was_thinned, original)
+    return PolygonResult("ok", wkt, was_thinned, original, source_geometry)
 
 
 def _needs_fetch(item: RssItem, stored: Dict[str, Optional[datetime]]) -> bool:
@@ -281,7 +295,7 @@ async def poll_once(db, client: Optional[httpx.AsyncClient] = None) -> Tuple[int
     (0, 99) means every alert in the feed was already stored, which is the steady
     state and is why this poller is cheap to run at a short interval.
     """
-    global last_tick_error, last_written
+    global last_tick_error, last_written, _index_etag
     last_tick_error = None
     last_written = []
 
@@ -307,6 +321,7 @@ async def poll_once(db, client: Optional[httpx.AsyncClient] = None) -> Tuple[int
 
         pending = [item for item in items if _needs_fetch(item, stored)]
         if len(pending) > settings.SACHET_MAX_FETCHES_PER_TICK:
+            _index_etag = None  # Unread CAP documents must remain eligible on the next tick.
             logger.info(
                 f"SACHET: {len(pending)} alerts to fetch, capping at "
                 f"{settings.SACHET_MAX_FETCHES_PER_TICK} this tick"
@@ -318,6 +333,7 @@ async def poll_once(db, client: Optional[httpx.AsyncClient] = None) -> Tuple[int
             try:
                 alert = await fetch_cap(client, item)
                 if alert is None:
+                    _index_etag = None
                     continue
                 polygon = await fetch_polygon(client, alert)
                 await _upsert(db, item, alert, polygon)
@@ -331,6 +347,7 @@ async def poll_once(db, client: Optional[httpx.AsyncClient] = None) -> Tuple[int
                 }
             except Exception as e:
                 # Rule 4: one bad alert costs one alert.
+                _index_etag = None
                 logger.warning(
                     f"SACHET alert {item.identifier} failed: {type(e).__name__}: {e}"
                 )
@@ -341,9 +358,12 @@ async def poll_once(db, client: Optional[httpx.AsyncClient] = None) -> Tuple[int
 
         if written:
             await db.commit()
+        elif pending:
+            _failed('SACHET index returned records but no pending CAP document could be stored')
         return written, len(items)
 
     except Exception as e:
+        _index_etag = None
         await db.rollback()
         _failed(f"SACHET poll tick failed: {type(e).__name__}: {e}")
         return 0, 0
@@ -374,6 +394,11 @@ async def _upsert(
 
     geom = func.ST_GeomFromText(polygon.wkt, 4326) if polygon.wkt else None
 
+    cap = {**alert.resqverse_cap}
+    if not cap.get('geometry') and polygon.source_geometry:
+        cap['geometry'] = polygon.source_geometry
+    elif not cap.get('geometry') and alert.polygon_url and not polygon.source_geometry:
+        cap['geometry_error'] = cap.get('geometry_error') or 'The linked CAP footprint was unavailable or could not be rendered exactly.'
     values = {
         "sender": alert.sender or item.sender_name,
         "status": alert.status,
@@ -393,6 +418,7 @@ async def _upsert(
         "description": alert.description,
         "area_desc": alert.area_desc,
         "district_codes": alert.district_codes or None,
+        "resqverse_cap": cap or None,
         "fetched_at": datetime.now(timezone.utc),
     }
 

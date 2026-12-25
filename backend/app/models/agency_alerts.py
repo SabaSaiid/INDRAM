@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 
 from geoalchemy2 import Geometry
 from sqlalchemy import Boolean, Column, DateTime, Enum, Index, Integer, String, Text
-from sqlalchemy.dialects.postgresql import ARRAY, UUID
+from sqlalchemy.dialects.postgresql import ARRAY, JSONB, UUID
 
 from app.core.database import Base
 from app.models.enums import Severity
@@ -69,6 +69,7 @@ class AgencyAlert(Base):
     description = Column(Text, nullable=True)
     area_desc = Column(Text, nullable=True)
     district_codes = Column(ARRAY(String(16)), nullable=True)
+    resqverse_cap = Column(JSONB, nullable=True)
 
     area_polygon = Column(Geometry("POLYGON", srid=4326), nullable=True)
     # True when the ring was decimated to fit MAX_POLYGON_POINTS, so the stored
