@@ -37,7 +37,9 @@ import logging
 import re
 from dataclasses import dataclass, field
 from datetime import datetime
+from html.parser import HTMLParser
 from typing import Dict, List, Optional, Tuple
+from urllib.parse import parse_qs, urlparse
 from xml.etree import ElementTree
 
 from app.models.enums import Severity
@@ -138,6 +140,89 @@ def parse_datetime(value: Optional[str]) -> Optional[datetime]:
         return None
 
 
+class _SachetHtmlIndexParser(HTMLParser):
+    """
+    Fallback parser for when NDMA serves `rss_india.xml` as pre-rendered HTML
+    (`<dd><a href="...FetchXMLFile?identifier=...">title</a></dd><dt>...<span class="comments">RFC822</span></dt>`).
+    """
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.items: List[RssItem] = []
+        self._in_dd = False
+        self._in_link = False
+        self._in_dt = False
+        self._in_comments = False
+        self._current_href: Optional[str] = None
+        self._current_title: List[str] = []
+        self._current_pubdate: List[str] = []
+        self._last_item: Optional[RssItem] = None
+
+    def handle_starttag(self, tag: str, attrs: List[Tuple[str, Optional[str]]]) -> None:
+        tag = tag.lower()
+        attr_map = {k.lower(): (v or "") for k, v in attrs}
+        if tag == "dd":
+            self._in_dd = True
+        elif tag == "a" and self._in_dd:
+            self._in_link = True
+            self._current_href = attr_map.get("href", "").strip()
+            self._current_title = []
+        elif tag == "dt":
+            self._in_dt = True
+        elif tag == "span" and self._in_dt and "comments" in attr_map.get("class", "").split():
+            self._in_comments = True
+            self._current_pubdate = []
+
+    def handle_data(self, data: str) -> None:
+        if self._in_link:
+            self._current_title.append(data)
+        elif self._in_comments:
+            self._current_pubdate.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        tag = tag.lower()
+        if tag == "a" and self._in_link:
+            self._in_link = False
+            href = self._current_href or ""
+            parsed = urlparse(href)
+            identifier = (parse_qs(parsed.query).get("identifier") or [""])[0].strip()
+            if identifier:
+                title = " ".join("".join(self._current_title).split())
+                item = RssItem(
+                    identifier=identifier,
+                    title=title,
+                    category=None,
+                    cap_url=href,
+                    sender_name=None,
+                    published_at=None,
+                )
+                self.items.append(item)
+                self._last_item = item
+            self._current_href = None
+            self._current_title = []
+        elif tag == "dd":
+            self._in_dd = False
+        elif tag == "span" and self._in_comments:
+            self._in_comments = False
+            raw_date = " ".join("".join(self._current_pubdate).split())
+            if self._last_item is not None and self._last_item.published_at is None and raw_date:
+                self._last_item.published_at = parse_rfc822(raw_date)
+            self._current_pubdate = []
+        elif tag == "dt":
+            self._in_dt = False
+
+
+def _parse_html_rss(payload: bytes) -> List[RssItem]:
+    """Parse NDMA's HTML-rendered SACHET index when it is served instead of RSS XML."""
+    text = payload.decode("utf-8", errors="replace")
+    if "FetchXMLFile?identifier=" not in text:
+        return []
+    parser = _SachetHtmlIndexParser()
+    parser.feed(text)
+    parser.close()
+    return parser.items
+
+
 def parse_rss(payload: bytes) -> List[RssItem]:
     """
     The feed index. Never raises: a malformed feed yields [], logged once.
@@ -145,10 +230,17 @@ def parse_rss(payload: bytes) -> List[RssItem]:
     `<guid>` is the stable per-alert identifier and the value the polygon and CAP
     endpoints take as `?identifier=`. An item without one cannot be fetched or
     deduplicated, so it is skipped.
+
+    If NDMA serves the index as pre-rendered HTML (`text/html`) instead of raw
+    RSS XML, falls back to `_parse_html_rss()` so alerts keep flowing.
     """
     try:
         root = ElementTree.fromstring(payload)
     except ElementTree.ParseError as e:
+        html_items = _parse_html_rss(payload)
+        if html_items:
+            logger.info(f"SACHET index served as HTML; parsed {len(html_items)} alerts")
+            return html_items
         logger.warning(f"SACHET RSS unparseable: {e}")
         return []
 
@@ -175,6 +267,11 @@ def parse_rss(payload: bytes) -> List[RssItem]:
                 published_at=parse_rfc822(_text(node, "pubDate")),
             )
         )
+    if not items:
+        html_items = _parse_html_rss(payload)
+        if html_items:
+            logger.info(f"SACHET index served as HTML; parsed {len(html_items)} alerts")
+            return html_items
     return items
 
 

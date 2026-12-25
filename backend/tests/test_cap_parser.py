@@ -80,6 +80,40 @@ def test_parse_rss_skips_items_without_guid():
     assert [i.identifier for i in items] == ["123"]
 
 
+def test_parse_rss_reads_ndma_html_fallback():
+    """When NDMA serves pre-rendered HTML instead of RSS XML, alerts still parse."""
+    html = """<html>
+    <head><META http-equiv="Content-Type" content="text/html; charset=UTF-8"></head>
+    <body>
+    <dl>
+    <dd>
+    <a href="https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798182398314028">Dense fog &amp; cold wave over Bikaner</a>
+    </dd>
+    <dt>
+    <br>
+    <span class="comments">Fri, 25 Dec 2026 07:11:00 GMT</span>
+    </dt>
+    <dd>
+    <a href="https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798181408723009">Thunderstorm warning</a>
+    </dd>
+    <dt>
+    <br>
+    <span class="comments">Fri, 25 Dec 2026 06:52:22 GMT</span>
+    </dt>
+    </dl>
+    </body></html>""".encode("utf-8")
+    items = parse_rss(html)
+    assert len(items) == 2
+    assert items[0].identifier == "1798182398314028"
+    assert items[0].title == "Dense fog & cold wave over Bikaner"
+    assert items[0].cap_url == "https://sachet.ndma.gov.in/cap_public_website/FetchXMLFile?identifier=1798182398314028"
+    assert items[0].published_at is not None
+    assert (items[0].published_at.year, items[0].published_at.month, items[0].published_at.day) == (2026, 12, 25)
+    assert items[0].sender_name is None
+    assert items[0].category is None
+    assert items[1].identifier == "1798181408723009"
+
+
 # ── CAP document ───────────────────────────────────────────────────────────
 
 def test_parse_cap_reads_every_field_from_the_real_alert():
