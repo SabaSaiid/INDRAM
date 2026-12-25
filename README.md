@@ -282,7 +282,7 @@ API requires IP whitelisting, and SACHET is the public route to IMD and CWC warn
 ### Run the stack
 
 ```bash
-git clone https://github.com/sabasaid826/INDRAM.git
+git clone https://github.com/SabaSaiid/INDRAM.git
 cd INDRAM
 cp .env.example .env
 
