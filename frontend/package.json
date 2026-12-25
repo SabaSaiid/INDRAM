@@ -1,0 +1,47 @@
+{
+  "name": "indram-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "clean": "rm -rf .next .next-dev .next-verify .next-e2e node_modules/.cache tsconfig.tsbuildinfo",
+    "postinstall": "npm run clean",
+    "predev": "lsof -ti :3000 | xargs kill -9 2>/dev/null || true; rm -rf .next-dev node_modules/.cache",
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "doctor": "bash scripts/doctor.sh",
+    "lint": "next lint",
+    "theme:check": "node scripts/check-theme-tokens.mjs",
+    "verify-build": "bash scripts/verify-build.sh",
+    "e2e": "playwright test",
+    "e2e:report": "playwright show-report e2e/report",
+    "test:resqverse": "node --experimental-strip-types --test tests/resqverse/*.test.ts"
+  },
+  "dependencies": {
+    "@radix-ui/react-dropdown-menu": "^2.1.2",
+    "@radix-ui/react-popover": "^1.1.2",
+    "@types/maplibre-gl": "^1.13.2",
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.1.1",
+    "framer-motion": "^11.11.0",
+    "lucide-react": "^0.453.0",
+    "maplibre-gl": "^6.9.0",
+    "next": "^14.2.35",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.13.0",
+    "tailwind-merge": "^2.5.4"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^22.7.5",
+    "@types/react": "^18.3.11",
+    "@types/react-dom": "^18.3.1",
+    "autoprefixer": "^10.4.20",
+    "eslint": "^8.57.1",
+    "eslint-config-next": "^14.2.35",
+    "postcss": "^8.4.47",
+    "tailwindcss": "^3.4.14",
+    "typescript": "^5.6.3"
+  }
+}

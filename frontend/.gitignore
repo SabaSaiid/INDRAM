@@ -1,0 +1,44 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.js
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/.next-dev/
+/.next-*/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+*.nosync
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# local env files
+.env*.local
+.env
+.env.*
+!.env.example
+
+# verification and E2E builds
+.next-verify/
+.next-e2e/
+
+# typescript
+*.tsbuildinfo
+
+# Playwright artefacts: screenshots and reports are per-run evidence, not source.
+e2e/report/
+e2e/screenshots/
+test-results/
