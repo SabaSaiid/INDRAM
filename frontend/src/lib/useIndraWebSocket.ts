@@ -91,7 +91,7 @@ function connect() {
     };
     socket = ws;
   } catch {
-    console.warn('[INDRA] WebSocket connection failed (non-fatal)');
+    console.warn('[INDRAM] WebSocket connection failed (non-fatal)');
     if (users > 0) reconnectTimer = setTimeout(connect, 5000);
   }
 }

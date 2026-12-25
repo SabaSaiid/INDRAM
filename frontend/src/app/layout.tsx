@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     'IMD',
     'NDRF',
   ],
-  authors: [{ name: 'Team Sixth Sense' }],
+  authors: [{ name: 'Team 404 Error Team Not Found' }],
 };
 
 export default function RootLayout({

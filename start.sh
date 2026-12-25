@@ -2,7 +2,7 @@
 # ==============================================================================
 # INDRA Platform Control Suite
 # Intelligent National Disaster & Weather Platform
-# Smart India Hackathon 2026 - Problem Statement: SIH26069 | Team: Sixth Sense
+# IIT Patna Hackathon | Team: 404 Error Team Not Found
 # "We are building an intelligence platform, not a weather app."
 # ==============================================================================
 
@@ -91,7 +91,7 @@ ${CYAN}${BOLD}
    | || |\  | |_| |  _ <  / ___ \  
   |___|_| \_|____/|_| \_\/_/   \_\ 
 ${RESET}${BLUE}${BOLD}  Intelligent National Disaster & Weather Platform${RESET}
-${DIM}  Smart India Hackathon 2026 | Problem Statement: SIH26069 | Team Sixth Sense
+${DIM}  IIT Patna Hackathon | Team 404 Error Team Not Found
   "We are building an intelligence platform, not a weather app."${RESET}
 ${CYAN}================================================================================${RESET}
 EOF

@@ -58,7 +58,7 @@ export const kn: TranslationDict = {
     no_events_range: 'ಈ ವ್ಯಾಪ್ತಿಯಲ್ಲಿ ಘಟನೆಗಳಿಲ್ಲ',
     no_warnings_force: 'ಅಮಲಿನಲ್ಲಿ ಅಧಿಕೃತ ಎಚ್ಚರಿಕೆ ಇಲ್ಲ',
     scroll_more: 'ಇನ್ನಷ್ಟು ನೋಡಿ',
-    live_from_api: 'INDRA API ನಿಂದ ನೇರ',
+    live_from_api: 'INDRAM API ನಿಂದ ನೇರ',
   },
   hazards: {
     URBAN_FLOOD: 'ನಗರ ಪ್ರವಾಹ',
@@ -184,7 +184,7 @@ export const kn: TranslationDict = {
     rainfall_subtitle: 'Model rainfall at six city points (Open-Meteo, every 10 min).',
     rainfall_no_data: 'No readings in the last 48 hours',
     rainfall_note: 'Not IMD gauge readings.',
-    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRA reads them and issues none of its own.',
+    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRAM reads them and issues none of its own.',
     warnings_note: 'SACHET CAP · every 5 min',
     auto_published: 'Auto-published',
     human_approved: 'Human approved',

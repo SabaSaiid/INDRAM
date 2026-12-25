@@ -144,7 +144,7 @@ export default function AiModelObservatory() {
               </span>
             </div>
             <p className="text-xs text-purple-200 max-w-2xl leading-relaxed">
-              Real-time audit telemetry for INDRA&apos;s frozen multi-modal AI models: IndicBERT NLP classifier,
+              Real-time audit telemetry for INDRAM&apos;s frozen multi-modal AI models: IndicBERT NLP classifier,
               spatial DBSCAN grouping, SAM-2 computer vision, station anomaly detection, and duplicate suppression.
             </p>
           </div>

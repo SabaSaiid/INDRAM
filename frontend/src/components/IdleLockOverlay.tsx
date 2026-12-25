@@ -95,7 +95,7 @@ export default function IdleLockOverlay() {
 
             <div className="flex items-center gap-2 px-4 py-2 rounded-xl bg-white/[0.06] border border-white/10">
               <ShieldAlert className="w-4 h-4 text-[#F97316]" />
-              <span className="text-xs font-mono text-slate-300">INDRAM · SIH26069</span>
+              <span className="text-xs font-mono text-slate-300">INDRAM · IIT Patna Hackathon</span>
             </div>
 
             <p className="text-[11px] text-slate-600 font-mono mt-2">

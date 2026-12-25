@@ -244,7 +244,7 @@ function TeamsContent() {
                 </span>
               </div>
               <p className="text-sm text-text-secondary mt-1">
-                Deploy and monitor disaster response taskforces, field units, and SIH project personnel.
+                Deploy and monitor disaster response taskforces, field units, and IIT Patna Hackathon project personnel.
               </p>
             </div>
 
@@ -270,7 +270,7 @@ function TeamsContent() {
                 }`}
               >
                 <Award className="w-3.5 h-3.5 text-amber-300" />
-                Team Sixth Sense (SIH Roster)
+                404 Error Team Not Found (Roster)
               </button>
             </div>
           </div>
@@ -583,7 +583,7 @@ function TeamsContent() {
             >
               {/* Mission Statement Showcase Banner */}
               <div className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-blue-950 to-slate-900 rounded-3xl p-6 sm:p-8 text-white shadow-xl">
-                {/* Every line but the heading comes from /api/teams/hackathon/sixth-sense. */}
+                {/* Every line but the heading comes from /api/teams/hackathon/team. */}
                 <div className="relative z-10 max-w-3xl space-y-3">
                   {hackathonTeam?.problem_statement && (
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-amber-300">

@@ -9,8 +9,8 @@
  *    collected from NDMA's SACHET feed by the backend poller
  *    (GET /api/alerts/agency). These are real government warnings, shown with
  *    the issuing agency's own words.
- * 2. **INDRA events** — HIGH or CRITICAL events the platform fused from
- *    reports, shown with their true review status. INDRA does not issue
+ * 2. **INDRAM events** — HIGH or CRITICAL events the platform fused from
+ *    reports, shown with their true review status. INDRAM does not issue
  *    warnings (the alert engine was cancelled), so these are labelled as events
  *    and are never credited to an agency.
  *
@@ -64,7 +64,7 @@ interface WarningCard {
   kind: 'official' | 'indra';
   level: Level;
   title: string;
-  /** Who said it: the CAP sender, or "INDRA" for a fused event. */
+  /** Who said it: the CAP sender, or "INDRAM" for a fused event. */
   source: string;
   issuedAt: string;
   validUntil: string | null;
@@ -145,7 +145,7 @@ function indraCard(ev: ApiEvent): WarningCard {
     kind: 'indra',
     level: levelForSeverity(ev.severity),
     title: `${ev.eventType} — ${ev.severity.toUpperCase()} severity`,
-    source: 'INDRA',
+    source: 'INDRAM',
     issuedAt: relativeTime(ev.timestamp || ev.verified_at),
     validUntil: null,
     area: formatPlace(ev.city, ev.state, ev.place_precision),
@@ -289,8 +289,8 @@ export default function AlertsPage() {
               </div>
               <p className="text-xs text-rose-100/80 max-w-3xl">
                 Official warnings are issued by IMD, CWC and state SDMAs and collected from NDMA&apos;s
-                SACHET feed. INDRA events are fused from reports and carry their review status.
-                INDRA itself does not issue warnings.
+                SACHET feed. INDRAM events are fused from reports and carry their review status.
+                INDRAM itself does not issue warnings.
               </p>
             </div>
 
@@ -319,7 +319,7 @@ export default function AlertsPage() {
               className="p-3 rounded-xl bg-rose-50 border border-rose-100 text-xs font-semibold text-rose-700"
             >
               {alertsFailed && 'Official warnings could not be loaded from the backend. '}
-              {eventsFailed && 'INDRA events could not be loaded from the backend.'}
+              {eventsFailed && 'INDRAM events could not be loaded from the backend.'}
             </div>
           )}
 
@@ -553,7 +553,7 @@ function AlertEngineSection() {
       <div className="flex items-center gap-2 mb-4">
         <Radio className="w-5 h-5 text-indigo-500" />
         <h2 className="text-lg font-bold text-[#1B2432]" style={{ fontFamily: 'Fraunces, Georgia, serif' }}>
-          INDRA Alert Engine
+          INDRAM Alert Engine
         </h2>
         <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-indigo-100 text-indigo-700">
           ADDITIVE SERVICE

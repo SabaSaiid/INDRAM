@@ -263,7 +263,7 @@ function markerSourceLabel(marker: MapMarker): string {
   const layer = marker.layer ?? 'event';
   if (layer === 'alert') return marker.title ? `${marker.title} via SACHET` : 'SACHET (CAP)';
   if (layer === 'report') return 'Citizen report';
-  return 'INDRA fusion';
+  return 'INDRAM fusion';
 }
 
 /**
@@ -1221,7 +1221,7 @@ export default function GlobeEventMap({
         map.setProjection({ type: isGlobeRef.current ? 'globe' : 'mercator' });
         renderProminentPinsRef.current();
       } catch (err) {
-        console.error('[INDRA] onStyleReady error:', err);
+        console.error('[INDRAM] onStyleReady error:', err);
       }
       // Announce readiness even if the block above threw, so that a failure to
       // set the projection cannot also cost us every pin on the map.

@@ -97,7 +97,7 @@ export default function LiveMapPage() {
                 </span>
                 <span className="text-slate-600">•</span>
                 <span className="text-xs text-slate-300 font-mono">
-                  INDRA events · SACHET warnings · citizen reports
+                  INDRAM events · SACHET warnings · citizen reports
                 </span>
               </div>
               <h1 className="text-xl lg:text-2xl font-bold tracking-tight text-white flex items-center gap-2">

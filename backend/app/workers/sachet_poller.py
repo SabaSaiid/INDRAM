@@ -66,7 +66,7 @@ logger = logging.getLogger("indra.workers.sachet_poller")
 settings = get_settings()
 
 # NDMA asks agencies to identify themselves rather than poll anonymously.
-USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awareness)"
+USER_AGENT = "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; disaster situational awareness)"
 
 # This feed's name in feed_status and GET /api/meta/sources.
 FEED = "sachet"

@@ -1,7 +1,7 @@
 """
 INDRA Platform — Account signals for social sources (layers 3 and 6, Phase 5 T7)
 
-The "generic handle" idea from another SIH entry, made measurable. Mastodon
+The "generic handle" idea for social verification, made measurable. Mastodon
 reports each post's account age, follower count and whether it is a bot, and
 the poller has kept those in `source_meta` since Phase 2. Three published
 rules turn them into flags, each with its cost (report_flags.FLAGS):

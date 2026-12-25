@@ -611,7 +611,7 @@ async def process_social_post(report_id: str, client=None) -> Dict[str, int]:
     if own:
         client = httpx.AsyncClient(
             timeout=settings.MEDIA_DOWNLOAD_TIMEOUT_SECONDS,
-            headers={"User-Agent": "INDRA-SIH2026/1.0 (Team Sixth Sense; recycled-media checks)"},
+            headers={"User-Agent": "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; recycled-media checks)"},
         )
     ready: List[Dict[str, Any]] = []
     try:

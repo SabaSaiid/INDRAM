@@ -119,11 +119,11 @@ const SEARCHABLE_CATALOG: SearchableSetting[] = [
   { id: 'general-theme', tab: 'general', label: 'Interface Theme', desc: 'Dark Tactical Ops, Light Parchment, High Contrast', category: 'General', keywords: ['theme', 'dark', 'light', 'high contrast', 'contrast', 'color'] },
   { id: 'general-refresh', tab: 'general', label: 'Telemetry Polling Rate', desc: '5s, 15s, 30s or manual refresh rate', category: 'General', keywords: ['refresh', 'rate', 'poll', 'interval', 'speed', 'seconds'] },
   { id: 'general-timezone', tab: 'general', label: 'Station Timezone Mode', desc: 'Indian Standard Time (IST UTC+5:30) vs UTC Zulu', category: 'General', keywords: ['timezone', 'ist', 'utc', 'zulu', 'time', 'clock', 'new delhi'] },
-  { id: 'general-audio', tab: 'general', label: 'Alert Tone', desc: 'A tone you can test; nothing in INDRA sounds it yet', category: 'General', keywords: ['sound', 'audio', 'siren', 'alarm', 'tone'] },
+  { id: 'general-audio', tab: 'general', label: 'Alert Tone', desc: 'A tone you can test; nothing in INDRAM sounds it yet', category: 'General', keywords: ['sound', 'audio', 'siren', 'alarm', 'tone'] },
   { id: 'projection', tab: 'map', label: 'Default Map Projection', desc: '3D Spherical Globe vs 2D Flat Mercator', category: 'GIS & Map', keywords: ['3d', 'globe', 'mercator', 'projection', '2d', 'map'] },
   { id: 'basemap', tab: 'map', label: 'Basemap Style', desc: 'Satellite, Dark Tactical, Topographic, Street Vector', category: 'GIS & Map', keywords: ['esri', 'satellite', 'dark', 'carto', 'topo', 'terrain', 'vector', 'street'] },
   { id: 'globe-orbit', tab: 'map', label: 'Globe Ambient Orbit', desc: 'Slow auto-rotation when idle', category: 'GIS & Map', keywords: ['rotate', 'spin', 'orbit', 'idle', 'ambient'] },
-  { id: 'audio-enable', tab: 'alerts', label: 'Alert Tone Synthesizer', desc: 'A tone you can test; nothing in INDRA sounds it yet', category: 'Audio & Alarms', keywords: ['sound', 'audio', 'siren', 'alarm', 'synthesizer', 'tone'] },
+  { id: 'audio-enable', tab: 'alerts', label: 'Alert Tone Synthesizer', desc: 'A tone you can test; nothing in INDRAM sounds it yet', category: 'Audio & Alarms', keywords: ['sound', 'audio', 'siren', 'alarm', 'synthesizer', 'tone'] },
   { id: 'alert-volume', tab: 'alerts', label: 'Alert Volume & Decibel Level', desc: 'Volume of the test tone', category: 'Audio & Alarms', keywords: ['volume', 'decibel', 'db', 'loud', 'quiet', 'sound'] },
   { id: 'siren-pattern', tab: 'alerts', label: 'Siren Pitch Pattern', desc: 'Tactical Warble, Continuous Siren, Pulsed Beacon, Operational Chime', category: 'Audio & Alarms', keywords: ['warble', 'continuous', 'beacon', 'chime', 'pitch', 'frequency'] },
   { id: 'alert-threshold', tab: 'alerts', label: 'Minimum Severity Threshold', desc: 'All Incidents, Moderate+, High+, Critical Only', category: 'Audio & Alarms', keywords: ['severity', 'threshold', 'critical', 'high', 'moderate', 'filter'] },
@@ -140,7 +140,7 @@ const SEARCHABLE_CATALOG: SearchableSetting[] = [
   { id: 'idle-lock', tab: 'security', label: 'Inactivity Screen Lock', desc: 'Lock the tactical terminal after 5, 15, or 30 minutes of idle time', category: 'Security & Access', keywords: ['lock', 'idle', 'timeout', 'inactivity', 'screensaver', 'security'] },
   { id: 'network-status', tab: 'network', label: 'Live Backend & WebSocket Telemetry', desc: 'Real-time WebSocket data stream status and node connectivity', category: 'Live Network', keywords: ['network', 'websocket', 'stream', 'api', 'backend', 'status'] },
   { id: 'export-config', tab: 'system', label: 'Export Preferences JSON', desc: 'Backup active GIS presets, audio volumes, and HUD layouts', category: 'Backup & System', keywords: ['export', 'json', 'backup', 'download', 'save'] },
-  { id: 'import-config', tab: 'system', label: 'Import Preferences JSON', desc: 'Restore configuration from an exported INDRA JSON profile', category: 'Backup & System', keywords: ['import', 'restore', 'upload', 'load'] },
+  { id: 'import-config', tab: 'system', label: 'Import Preferences JSON', desc: 'Restore configuration from an exported INDRAM JSON profile', category: 'Backup & System', keywords: ['import', 'restore', 'upload', 'load'] },
   { id: 'factory-reset', tab: 'system', label: 'Factory Defaults Reset', desc: 'Revert all tactical settings back to factory specifications', category: 'Backup & System', keywords: ['reset', 'factory', 'default', 'wipe', 'revert'] },
 ];
 
@@ -841,7 +841,7 @@ export default function SettingsDrawer({ isOpen, onClose }: SettingsDrawerProps)
                             </span>
                           </div>
                           <p className="text-[10px] text-slate-400">
-                            Disaster Early Warning & Decision Support HUD &middot; SIH 2026 Sixth Sense
+                            Disaster Early Warning & Decision Support HUD &middot; IIT Patna Hackathon &middot; 404 Error Team Not Found
                           </p>
                           <div className="grid grid-cols-2 gap-2 pt-1 border-t border-white/[0.06] text-[10px] font-mono text-slate-400">
                             <div>Station: <span className="text-white font-semibold">New Delhi HQ</span></div>

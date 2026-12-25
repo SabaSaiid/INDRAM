@@ -54,7 +54,7 @@ from app.services.metar import Observation, indian_observations, read_cache_rows
 logger = logging.getLogger("indra.workers.metar_poller")
 
 FEED = "metar"
-USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awareness)"
+USER_AGENT = "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; disaster situational awareness)"
 
 STATIONS_CSV = (
     Path(__file__).resolve().parents[3] / "data" / "geo" / "india_metar_stations.csv"

@@ -1,7 +1,7 @@
 """
-INDRA - Intelligent National Disaster & Weather Platform
+INDRAM - Intelligent National Disaster & Weather Platform
 Main FastAPI Application Entry Point
-Smart India Hackathon 2026 - Team Sixth Sense
+IIT Patna Hackathon - Team 404 Error Team Not Found
 """
 
 import asyncio
@@ -353,17 +353,18 @@ async def serve_dashboard():
 @app.get("/api/info")
 async def platform_info():
     """
-    Returns platform metadata and SIH problem statement details.
+    Returns platform metadata and IIT Patna Hackathon team details.
 
     No "status": it said "operational" whatever Postgres or Kafka were doing.
     Whether the platform is up is GET /healthz's answer, from real checks.
     """
     return {
-        "platform": "INDRA",
+        "platform": "INDRAM",
         "tagline": "From fragmented weather reports to verified, actionable weather events.",
         "version": "1.0.0",
-        "sih_ps_id": "SIH26069",
-        "team": "Sixth Sense"
+        "hackathon": "IIT Patna Hackathon",
+        "team": "404 Error Team Not Found",
+        "team_leader": "Saba Saeed",
     }
 
 # GET /api/scenario and POST /api/demo/trigger were removed on 20 Sep: they

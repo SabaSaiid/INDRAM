@@ -32,7 +32,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 OUT = REPO_ROOT / "data" / "geo" / "india_metar_stations.csv"
 URL = "https://aviationweather.gov/api/data/stationinfo?bbox=6,68,37.6,98&format=json"
 INDIAN_PREFIXES = ("VA", "VE", "VI", "VO")
-USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awareness)"
+USER_AGENT = "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; disaster situational awareness)"
 COLUMNS = ["icao", "name", "state_code", "lat", "lon", "elevation_m", "iata", "wmo"]
 
 

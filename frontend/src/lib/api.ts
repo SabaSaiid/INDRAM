@@ -1,5 +1,5 @@
 /**
- * INDRA Platform — API Client
+ * INDRAM Platform — API Client
  *
  * **Every value returned by this module came from the backend. There are no
  * fallbacks and no invented rows.**
@@ -52,7 +52,7 @@ async function getJson<T>(path: string): Promise<T> {
   try {
     res = await fetch(`${API_BASE}${path}`, { cache: 'no-store' });
   } catch (err) {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   if (!res.ok) {
     throw new ApiError(path, res.status, `Backend returned HTTP ${res.status}`);
@@ -88,7 +88,7 @@ async function authedFetch(path: string, init: RequestInit = {}): Promise<Respon
       headers: { ...(init.headers as Record<string, string> | undefined), ...auth },
     });
   } catch {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   if (res.status === 401 && auth.Authorization) signOut();
   return res;
@@ -132,7 +132,7 @@ export async function fetchEventDetail(eventId: string): Promise<EventDetail | n
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    console.warn(`[INDRA] fetchEventDetail(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] fetchEventDetail(${eventId}) failed:`, err);
     return null;
   }
 }
@@ -183,7 +183,7 @@ export async function fetchEventProvenance(eventId: string): Promise<ProvenanceD
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   } catch (err) {
-    console.warn(`[INDRA] fetchEventProvenance(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] fetchEventProvenance(${eventId}) failed:`, err);
     return null;
   }
 }
@@ -221,7 +221,7 @@ export async function reviewEvent(
     const data = await res.json();
     return { success: true, data };
   } catch (err: any) {
-    console.warn(`[INDRA] reviewEvent(${eventId}) failed:`, err);
+    console.warn(`[INDRAM] reviewEvent(${eventId}) failed:`, err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -251,7 +251,7 @@ export async function submitCitizenReport(
     const data = await res.json();
     return { success: true, data };
   } catch (err: any) {
-    console.warn('[INDRA] submitCitizenReport failed:', err);
+    console.warn('[INDRAM] submitCitizenReport failed:', err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -287,7 +287,7 @@ export async function submitOfficialReport(
     }
     return { success: true, data: await res.json() };
   } catch (err: any) {
-    console.warn('[INDRA] submitOfficialReport failed:', err);
+    console.warn('[INDRAM] submitOfficialReport failed:', err);
     return { success: false, error: err?.message || 'Network error' };
   }
 }
@@ -509,7 +509,7 @@ export function apiEventsToMapMarkers(events: ApiEvent[]): MapMarker[] {
   return events
     .filter((ev) => {
       if (hasPlottableCoords(ev.lat, ev.lng)) return true;
-      console.warn(`[INDRA map] event ${ev.id} has no plottable coordinates (${ev.lat}, ${ev.lng}); not drawn`);
+      console.warn(`[INDRAM map] event ${ev.id} has no plottable coordinates (${ev.lat}, ${ev.lng}); not drawn`);
       return false;
     })
     .map((ev) => ({
@@ -751,7 +751,7 @@ export function fieldReportsToMapMarkers(reports: FieldReport[]): MapMarker[] {
   return reports
     .filter((r) => {
       if (hasPlottableCoords(r.lat, r.lng)) return true;
-      console.warn(`[INDRA map] report ${r.id} has no plottable coordinates (${r.lat}, ${r.lng}); not drawn`);
+      console.warn(`[INDRAM map] report ${r.id} has no plottable coordinates (${r.lat}, ${r.lng}); not drawn`);
       return false;
     })
     .map((r) => ({
@@ -886,7 +886,7 @@ export async function assignTeamToEvent(teamId: string, eventId: string | null):
 }
 
 export async function fetchHackathonTeam(): Promise<HackathonTeamData> {
-  return getJson<HackathonTeamData>('/api/teams/hackathon/sixth-sense');
+  return getJson<HackathonTeamData>('/api/teams/hackathon/team');
 }
 
 // ─── User Profile & Identity ──────────────────────────────────────────────────
@@ -948,7 +948,7 @@ export async function fetchHealth(): Promise<HealthReport> {
   try {
     res = await fetch(`${API_BASE}${path}`, { cache: 'no-store' });
   } catch {
-    throw new ApiError(path, null, `Cannot reach the INDRA backend at ${API_BASE}`);
+    throw new ApiError(path, null, `Cannot reach the INDRAM backend at ${API_BASE}`);
   }
   try {
     return (await res.json()) as HealthReport;

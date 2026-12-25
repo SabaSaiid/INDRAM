@@ -471,10 +471,10 @@ export default function Topbar({ onMobileMenuOpen }: TopbarProps) {
                       >
                         <span className="flex items-center gap-2">
                           <Award className="w-3.5 h-3.5 text-brand" />
-                          Team Sixth Sense (SIH Roster)
+                          404 Error Team Not Found
                         </span>
                         <span className="text-[9px] px-1 py-0.2 rounded bg-brand/10 text-brand font-semibold border border-brand/20">
-                          SIH 2026
+                          IIT Patna
                         </span>
                       </Link>
 
@@ -496,8 +496,8 @@ export default function Topbar({ onMobileMenuOpen }: TopbarProps) {
 
                     {/* Footer */}
                     <div className="px-3.5 py-2 flex items-center justify-between text-[10px] text-text-muted bg-surface-bg">
-                      <span>Problem Statement: SIH26069</span>
-                      <span className="font-semibold text-text-secondary">Team Sixth Sense</span>
+                      <span>IIT Patna Hackathon</span>
+                      <span className="font-semibold text-text-secondary">404 Error Team Not Found</span>
                     </div>
                   </motion.div>
                 )}

@@ -59,7 +59,7 @@ export const en: TranslationDict = {
     no_events_range: 'No events in this range',
     no_warnings_force: 'No official warnings in force',
     scroll_more: 'Scroll for more',
-    live_from_api: 'Live from the INDRA API',
+    live_from_api: 'Live from the INDRAM API',
   },
   hazards: {
     URBAN_FLOOD: 'Urban Flood',
@@ -186,7 +186,7 @@ export const en: TranslationDict = {
     rainfall_subtitle: 'Model rainfall at six city points (Open-Meteo, every 10 min).',
     rainfall_no_data: 'No readings in the last 48 hours',
     rainfall_note: 'Not IMD gauge readings.',
-    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRA reads them and issues none of its own.',
+    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRAM reads them and issues none of its own.',
     warnings_note: 'SACHET CAP · every 5 min',
     auto_published: 'Auto-published',
     human_approved: 'Human approved',

@@ -67,7 +67,7 @@ async def run(dry_run: bool, limit: int | None, delay: float, images_only: bool)
     s = get_settings()
     async with httpx.AsyncClient(
         timeout=s.MEDIA_DOWNLOAD_TIMEOUT_SECONDS,
-        headers={"User-Agent": "INDRA-SIH2026/1.0 (Team Sixth Sense; recycled-media backfill)"},
+        headers={"User-Agent": "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; recycled-media backfill)"},
     ) as client:
         for i, (report_id,) in enumerate(rows, 1):
             counts = await media_worker.process_social_post(str(report_id), client=client)

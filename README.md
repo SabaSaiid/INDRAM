@@ -13,7 +13,7 @@ verified, explainable weather events for India's emergency operations centres.
 [![Redpanda](https://img.shields.io/badge/Redpanda-Kafka%20API-E2401B?style=flat-square&logo=apachekafka&logoColor=white)](docker-compose.yml)
 [![Next.js](https://img.shields.io/badge/Next.js-14-000000?style=flat-square&logo=nextdotjs&logoColor=white)](frontend/package.json)
 [![License: Proprietary](https://img.shields.io/badge/License-All%20rights%20reserved-red?style=flat-square)](LICENSE)
-[![SIH 2026](https://img.shields.io/badge/SIH%202026-SIH26069-orange?style=flat-square)](#team)
+[![IIT Patna Hackathon](https://img.shields.io/badge/IIT%20Patna-Hackathon-orange?style=flat-square)](#team)
 
 [Overview](#overview) ·
 [Architecture](#architecture) ·
@@ -547,21 +547,19 @@ INDRAM/
 
 ## Team
 
-Built by **Team Sixth Sense** for **Smart India Hackathon 2026**, problem statement **SIH26069:
-National Weather Big Data Analytics Platform** (theme: Disaster Management).
+Built by **Team 404 Error Team Not Found** for the **IIT Patna Hackathon**
+(theme: Disaster Management — National Weather Big Data Analytics Platform).
 
-| Area | Maintainer |
+| Role | Member |
 |---|---|
-| Command center frontend, tactical GIS map & analytics (layer 9) | Saba Saeed ([@SabaSaiid](https://github.com/SabaSaiid)) |
-| Core platform: data platform, geo-analytics, event fusion & real-time API (layers 1–3, 5–8a) | Aditya ([@aditbytes](https://github.com/aditbytes)) |
-| AI/ML subsystem, hazard classification & validation (layer 4) | Pritam Singh ([@pritamsingh019](https://github.com/pritamsingh019)) |
-| Real-time alert engine & production CI/CD (layer 8b & DevOps) | Meenal Sinha ([@MeenalSinha](https://github.com/MeenalSinha)) |
-| Data streaming, sensor feeds & weather telemetry (layers 1–2) | Salman Khurshid |
-| Team member (on leave) | Pragati Sahu |
+| Team Leader | Saba Saeed ([@SabaSaiid](https://github.com/SabaSaiid)) |
+| Team Member | Pritam Singh ([@pritamsingh019](https://github.com/pritamsingh019)) |
+| Team Member | Tejas Jaswant |
+| Team Member | Sumit Kumar |
 
 ## License
 
-Copyright © 2026 Team Sixth Sense. **All rights reserved.**
+Copyright © 2026 Team 404 Error Team Not Found. **All rights reserved.**
 
 This is proprietary software. No licence is granted to use, copy, modify, distribute or deploy any
 part of it without the prior written permission of the copyright holders. See [`LICENSE`](LICENSE).

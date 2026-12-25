@@ -126,12 +126,17 @@ async def test_the_team_roster_claims_nothing_indra_does_not_do(api):
     do not exist (AWS gauges) and methods the code does not use (TF-IDF,
     Bayesian fusion, anomaly detection, a convex hull).
     """
-    r = await api.get("/api/teams/hackathon/sixth-sense")
+    r = await api.get("/api/teams/hackathon/team")
 
     assert r.status_code == 200
     body = r.json()
     assert {"team_name", "problem_statement", "members"} <= set(body)
-    assert len(body["members"]) == 6
+    assert body["team_name"] == "404 Error Team Not Found"
+    assert len(body["members"]) == 4
+    # Legacy alias stays available so older bookmarks/clients keep working.
+    alias = await api.get("/api/teams/hackathon/sixth-sense")
+    assert alias.status_code == 200
+    assert alias.json()["team_name"] == "404 Error Team Not Found"
     for member in body["members"]:
         claims = f"{member['specialty']} {member['bio']}".lower()
         for phrase in ("127 raw signals", "aws gauge", "tf-idf", "bayesian", "anomaly detection", "convex hull"):
@@ -142,7 +147,8 @@ async def test_platform_info_does_not_claim_to_be_operational(api):
     """It said "operational" with Postgres down; /healthz is the real answer."""
     body = (await api.get("/api/info")).json()
 
-    assert body["platform"] == "INDRA"
+    assert body["platform"] == "INDRAM"
+    assert body["team"] == "404 Error Team Not Found"
     assert "status" not in body
 
 

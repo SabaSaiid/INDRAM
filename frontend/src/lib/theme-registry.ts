@@ -1,5 +1,5 @@
 /**
- * INDRA Theme Registry
+ * INDRAM Theme Registry
  * Central declarative registry for all five interface themes.
  */
 

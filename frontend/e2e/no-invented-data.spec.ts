@@ -111,7 +111,7 @@ test.describe('no page shows the values removed on 22 and 25 Sep', () => {
   }
 });
 
-test('the warnings page labels what is official and what is INDRA', async ({ page, request }) => {
+test('the warnings page labels what is official and what is INDRAM', async ({ page, request }) => {
   await page.goto('/alerts');
   await page.waitForTimeout(4000);
 
@@ -119,13 +119,13 @@ test('the warnings page labels what is official and what is INDRA', async ({ pag
   const events = await (await request.get(`${API}/api/events?time_range=7d`)).json();
   const severe = events.filter((e: any) => ['CRITICAL', 'HIGH'].includes(String(e.severity).toUpperCase()));
 
-  // One card per live SACHET alert and one per severe INDRA event: no more.
+  // One card per live SACHET alert and one per severe INDRAM event: no more.
   await expect(page.locator('[data-kind="official"]')).toHaveCount(alerts.length);
   await expect(page.locator('[data-kind="indra"]')).toHaveCount(severe.length);
   if (alerts.length > 0) {
     await expect(page.locator('[data-kind="official"]').first()).toContainText('OFFICIAL WARNING');
   }
-  await expect(page.getByText('INDRA itself does not issue warnings.')).toBeVisible();
+  await expect(page.getByText('INDRAM itself does not issue warnings.')).toBeVisible();
 });
 
 test('the admin console reports the health the backend reports', async ({ page, request }) => {

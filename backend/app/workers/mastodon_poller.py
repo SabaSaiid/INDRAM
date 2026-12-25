@@ -63,7 +63,7 @@ logger = logging.getLogger("indra.workers.mastodon_poller")
 
 FEED = "mastodon"
 PLATFORM = "mastodon"
-USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awareness)"
+USER_AGENT = "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; disaster situational awareness)"
 PAGE_LIMIT = 40
 
 # instance → time.monotonic() before which it is not asked anything (a 429).

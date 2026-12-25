@@ -58,7 +58,7 @@ export const ml: TranslationDict = {
     no_events_range: 'ഈ ശ്രേണിയിൽ സംഭവങ്ങൾ ഇല്ല',
     no_warnings_force: 'ഔദ്യോഗിക മുന്നറിയിപ്പ് നിലവിലില്ല',
     scroll_more: 'കൂടുതൽ കാണുക',
-    live_from_api: 'INDRA API-ൽ നിന്ന് തത്സമയം',
+    live_from_api: 'INDRAM API-ൽ നിന്ന് തത്സമയം',
   },
   hazards: {
     URBAN_FLOOD: 'നഗര വെള്ളപ്പൊക്കം',
@@ -184,7 +184,7 @@ export const ml: TranslationDict = {
     rainfall_subtitle: 'Model rainfall at six city points (Open-Meteo, every 10 min).',
     rainfall_no_data: 'No readings in the last 48 hours',
     rainfall_note: 'Not IMD gauge readings.',
-    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRA reads them and issues none of its own.',
+    warnings_subtitle: 'Issued by IMD, CWC and state SDMAs; INDRAM reads them and issues none of its own.',
     warnings_note: 'SACHET CAP · every 5 min',
     auto_published: 'Auto-published',
     human_approved: 'Human approved',

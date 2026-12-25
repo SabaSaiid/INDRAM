@@ -57,28 +57,29 @@ class TeamAssignRequest(BaseModel):
 
 # ── Team roster ───────────────────────────────────────────────────────────────
 # What each member built, in terms the code bears out. Reworded 25 Sep: the
-# bios claimed capabilities and feeds INDRA does not have.
-SIXTH_SENSE_TEAM = {
-    "team_name": "Sixth Sense",
-    "problem_statement": "SIH26069 — National Weather Big Data Analytics Platform",
+# bios claimed capabilities and feeds INDRAM does not have.
+HACKATHON_TEAM = {
+    "team_name": "404 Error Team Not Found",
+    "problem_statement": "National Weather Big Data Analytics Platform",
     "theme": "Disaster Management",
     "tagline": "From fragmented weather reports to verified, actionable weather events.",
-    "institution": "Smart India Hackathon 2026",
+    "institution": "IIT Patna Hackathon",
+    "team_leader": "Saba Saeed",
     "members": [
         {
-            "id": "ss-1",
+            "id": "tm-1",
             "name": "Saba Saeed",
-            "role": "Team Lead & Full-Stack Architect",
+            "role": "Team Leader & Full-Stack Architect",
             "layer": "Layer 9 — Command Center",
-            "responsibility": "Command Center Frontend, Tactical GIS Doppler Radar Map, 12-Language i18n & Analytics Suite",
-            "specialty": "Next.js 14, Tactical GIS Radar Maps, 12-Language i18n, Real-Time WebSockets & System Design",
+            "responsibility": "Command Center Frontend, Tactical GIS Doppler Radar Map, 13-Language i18n & Analytics Suite",
+            "specialty": "Next.js 14, Tactical GIS Radar Maps, 13-Language i18n, Real-Time WebSockets & System Design",
             "bio": "Directs platform architecture; engineered the 4-column Command Center, Survey of India vector maps, live Doppler radar animations, multilingual localization, and Big Data analytics dashboards.",
             "avatar_initials": "SS",
             "github": "https://github.com/SabaSaiid",
-            "badge": "LEAD ARCHITECT",
+            "badge": "TEAM LEADER",
         },
         {
-            "id": "ss-2",
+            "id": "tm-2",
             "name": "Pritam Singh",
             "role": "AI / ML & Evidence Fusion Lead",
             "layer": "Layer 4 — AI/ML Subsystem",
@@ -90,50 +91,28 @@ SIXTH_SENSE_TEAM = {
             "badge": "AI/ML LEAD",
         },
         {
-            "id": "ss-3",
-            "name": "Aditya",
-            "role": "Core Platform Architect & Geospatial Systems Lead",
-            "layer": "Layers 1–3, 5–8a — Core Platform",
-            "responsibility": "Core Platform Architecture, Geospatial H3/PostGIS, Ingestion Engine, Streaming APIs & E2E Testing",
-            "specialty": "Uber H3 Spatial Hexagons, PostGIS, DBSCAN Spatio-Temporal Clustering & Streaming Event Pipeline",
-            "bio": "Built the core platform engine, high-throughput ingestion pipelines, spatial clustering, concave hull boundary calculations, FastAPI event streaming, and E2E test harness.",
-            "avatar_initials": "AD",
-            "github": "https://github.com/aditbytes",
-            "badge": "CORE PLATFORM LEAD",
-        },
-        {
-            "id": "ss-4",
-            "name": "Salman Khurshid",
-            "role": "Data Pipeline Architect & Telemetry Lead",
-            "layer": "Layers 1–2 — Ingestion Pipelines",
-            "responsibility": "Sensor Ingestion, Multi-Source Weather Telemetry (IMD & Open-Meteo) & Streaming Broadcast Feeds",
-            "specialty": "Redpanda / Kafka Streaming, Multi-Source Weather APIs (IMD & Open-Meteo) & Async Workers",
-            "bio": "Architected data ingestion pipelines, integrating official IMD alert streams, Open-Meteo automated weather station observations, YouTube emergency broadcast telemetry, and message queue consumer workers.",
-            "avatar_initials": "SK",
-            "github": "https://github.com/SabaSaiid/INDRA",
-            "badge": "PIPELINE LEAD",
-        },
-        {
-            "id": "ss-5",
-            "name": "Pragati Sahu",
-            "role": "Team Member (On Leave)",
+            "id": "tm-3",
+            "name": "Tejas Jaswant",
+            "role": "Team Member",
+            "layer": "",
+            "responsibility": "",
             "specialty": "",
-            "bio": "Team member on leave for the past two weeks; inactive during recent development sprints.",
-            "avatar_initials": "PS",
-            "github": "https://github.com/SabaSaiid/INDRA",
-            "badge": "",
+            "bio": "",
+            "avatar_initials": "TJ",
+            "github": "",
+            "badge": "MEMBER",
         },
         {
-            "id": "ss-6",
-            "name": "Meenal Sinha",
-            "role": "Alert Engine & CI/CD Systems Lead",
-            "layer": "Layer 8b & DevOps — Alert Engine & CI/CD",
-            "responsibility": "Autonomous Real-Time Alert Engine, Multi-Channel Notification Dispatcher, Containerization & CI/CD Pipelines",
-            "specialty": "Alert State Machine Lifecycle, Multi-Channel Dispatcher (Webhooks/Email), Docker & GitHub Actions CI/CD",
-            "bio": "Engineered the autonomous Alert Engine microservice with formal state lifecycle (NORMAL→ACTIVE→ESCALATED→RESOLVED), SQLite persistence, and hardened containerized CI/CD automation.",
-            "avatar_initials": "MS",
-            "github": "https://github.com/MeenalSinha",
-            "badge": "ALERT ENGINE LEAD",
+            "id": "tm-4",
+            "name": "Sumit Kumar",
+            "role": "Team Member",
+            "layer": "",
+            "responsibility": "",
+            "specialty": "",
+            "bio": "",
+            "avatar_initials": "SK",
+            "github": "",
+            "badge": "MEMBER",
         },
     ],
 }
@@ -219,10 +198,11 @@ async def list_teams(
     return empty_or_503("GET /api/teams", list, db_error)
 
 
-@router.get("/hackathon/sixth-sense")
+@router.get("/hackathon/team")
+@router.get("/hackathon/sixth-sense", include_in_schema=False)
 async def get_hackathon_team():
-    """Returns Team Sixth Sense SIH 2026 Developer Roster and Architecture Showcase."""
-    return SIXTH_SENSE_TEAM
+    """Returns Team 404 Error Team Not Found IIT Patna Hackathon Roster and Architecture Showcase."""
+    return HACKATHON_TEAM
 
 
 @router.get("/{team_id}")

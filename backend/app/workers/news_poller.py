@@ -50,7 +50,7 @@ logger = logging.getLogger("indra.workers.news_poller")
 
 FEED = "google_news"
 PLATFORM = "google_news"
-USER_AGENT = "INDRA-SIH2026/1.0 (Team Sixth Sense; disaster situational awareness)"
+USER_AGENT = "INDRAM-IITPatna/1.0 (Team 404 Error Team Not Found; disaster situational awareness)"
 LOCALES = {
     "en": {"hl": "en-IN", "gl": "IN", "ceid": "IN:en"},
     "hi": {"hl": "hi", "gl": "IN", "ceid": "IN:hi"},

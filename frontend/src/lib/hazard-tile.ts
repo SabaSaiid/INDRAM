@@ -1,5 +1,5 @@
 /**
- * INDRA Platform — hazard tile
+ * INDRAM Platform — hazard tile
  *
  * A colour and an icon per hazard, for the thumbnail beside an event in a
  * list. The tile illustrates the event type only: it is not imagery of the

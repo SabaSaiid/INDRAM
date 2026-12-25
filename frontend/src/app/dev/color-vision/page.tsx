@@ -172,7 +172,7 @@ export default function ColorVisionSimulatorPage() {
                     Color Vision Deficiency (CVD) Validation Lab
                   </h1>
                   <p className="text-xs text-text-secondary mt-0.5">
-                    Real-time operational chromatic audit simulating photopigment deficiencies across INDRA&apos;s 5 interface themes.
+                    Real-time operational chromatic audit simulating photopigment deficiencies across INDRAM&apos;s 5 interface themes.
                   </p>
                 </div>
               </div>
@@ -215,7 +215,7 @@ export default function ColorVisionSimulatorPage() {
                     ? 'bg-brand text-brand-contrast border-brand'
                     : 'bg-surface-raised border-surface-border text-text hover:border-brand/40'
                 }`}
-                title="Apply selected deficiency filter to the entire INDRA page container"
+                title="Apply selected deficiency filter to the entire INDRAM page container"
               >
                 <Sliders className="w-3.5 h-3.5" />
                 Global Page Filter: {globalFilterEnabled ? 'ON' : 'OFF'}
@@ -370,7 +370,7 @@ export default function ColorVisionSimulatorPage() {
           <div className="p-5 rounded-xl bg-surface-card border border-surface-border space-y-3">
             <h3 className="text-sm font-bold text-text flex items-center gap-2">
               <ShieldCheck className="w-4 h-4 text-brand" />
-              INDRA Dual-Coding & Redundancy Verification Checklist
+              INDRAM Dual-Coding & Redundancy Verification Checklist
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
               <div className="p-3 rounded-lg bg-surface-raised border border-surface-border space-y-1">

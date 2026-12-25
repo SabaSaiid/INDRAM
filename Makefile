@@ -1,7 +1,7 @@
 # ==============================================================================
 # INDRAM Platform Developer Makefile
 # Intelligent National Disaster & Weather Platform
-# Smart India Hackathon 2026 - Problem Statement: SIH26069 | Team: Sixth Sense
+# IIT Patna Hackathon | Team: 404 Error Team Not Found
 # ==============================================================================
 
 .DEFAULT_GOAL := help

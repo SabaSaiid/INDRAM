@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Data sources page: the feeds INDRA reads, the reference data it uses, and
+ * Data sources page: the feeds INDRAM reads, the reference data it uses, and
  * what is not connected.
  *
  * The feed cards are built from GET /api/meta/sources, one per feed the
@@ -297,7 +297,7 @@ export default function DatasetsPage() {
               )}
             </div>
             <p className="text-xs text-slate-300">
-              Everything INDRA reads, where it lands in PostgreSQL, and what is not connected.
+              Everything INDRAM reads, where it lands in PostgreSQL, and what is not connected.
               {checkedAt && ` Checked ${formatIst(checkedAt)} IST, every minute.`}
             </p>
             {feedsError != null && (

@@ -184,7 +184,7 @@ export default function SettingsPage() {
                   {t('nav.system_settings')}
                 </h1>
                 <span className="px-2 py-0.5 rounded text-[10px] font-mono font-semibold bg-white/10 text-slate-300 border border-white/15">
-                  SIH26069 • SIXTH SENSE
+                  IIT PATNA HACKATHON • 404 ERROR TEAM NOT FOUND
                 </span>
               </div>
               <p className="text-xs text-slate-300 max-w-3xl leading-relaxed">
@@ -335,7 +335,7 @@ export default function SettingsPage() {
                 <div className="p-3 bg-[#F0EBE0]/70 border border-[#E8E2D4] rounded-xl">
                   <p className="text-xs font-semibold text-[#1E2A3B]">Map layers</p>
                   <p className="text-[10px] text-[#7A8599] mt-0.5">
-                    The map draws three live layers: INDRA events, official warnings from SACHET,
+                    The map draws three live layers: INDRAM events, official warnings from SACHET,
                     and citizen reports not yet part of an event. Show or hide them with the chips
                     on the map itself.
                   </p>
@@ -398,7 +398,7 @@ export default function SettingsPage() {
                     </div>
                     <div>
                       <p className="text-xs font-bold text-[#1E2A3B]">Audio Beacon</p>
-                      <p className="text-[10px] text-[#4A5568]">INDRA issues no alerts, so only the test below plays this tone</p>
+                      <p className="text-[10px] text-[#4A5568]">INDRAM issues no alerts, so only the test below plays this tone</p>
                     </div>
                   </div>
                   <button
@@ -1160,7 +1160,7 @@ export default function SettingsPage() {
                     ⚠ Password change requires a backend authentication endpoint (not yet live).
                   </p>
                   <p className="text-[10px] text-[#7A8599]">
-                    Contact your INDRA system administrator to reset credentials.
+                    Contact your INDRAM system administrator to reset credentials.
                   </p>
                 </div>
               </motion.div>
@@ -1195,7 +1195,7 @@ export default function SettingsPage() {
                 <div className="p-3 bg-[#F0EBE0]/70 border border-[#E8E2D4] rounded-xl">
                   <p className="text-xs font-semibold text-[#1E2A3B]">Data source</p>
                   <p className="text-[10px] text-[#7A8599] mt-0.5">
-                    Every panel reads the live INDRA API and WebSocket. There is no mock mode: an
+                    Every panel reads the live INDRAM API and WebSocket. There is no mock mode: an
                     empty database shows as empty, and an unreachable backend says so.
                   </p>
                 </div>

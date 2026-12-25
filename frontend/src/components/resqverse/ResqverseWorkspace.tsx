@@ -140,7 +140,7 @@ export default function ResqverseWorkspace() {
         setLiveEvents([]);
         setSelectedLiveEventId(null);
         setLiveStatus('error');
-        setLiveError(error instanceof Error ? error.message : 'The INDRA event API could not be reached.');
+        setLiveError(error instanceof Error ? error.message : 'The INDRAM event API could not be reached.');
       });
     return () => { cancelled = true; };
   }, [mode, liveRefreshTick]);
@@ -194,20 +194,20 @@ export default function ResqverseWorkspace() {
         <div className="flex min-w-0 items-center gap-3">
           <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-cyan-300/20 bg-cyan-300/10 text-cyan-200"><Waves size={20} /></div>
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2"><p className="text-[15px] font-bold tracking-[0.12em] text-white">RESQVERSE</p><span className="rounded border border-white/10 px-1.5 py-0.5 text-[8px] font-bold tracking-[0.16em] text-slate-500">INDRA WORKSPACE</span></div>
+            <div className="flex flex-wrap items-center gap-2"><p className="text-[15px] font-bold tracking-[0.12em] text-white">RESQVERSE</p><span className="rounded border border-white/10 px-1.5 py-0.5 text-[8px] font-bold tracking-[0.16em] text-slate-500">INDRAM WORKSPACE</span></div>
             <p className="mt-0.5 text-[10px] text-slate-400">3D Disaster Response &amp; Scenario Planning</p>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-2">
           <div className="flex rounded-lg border border-white/10 bg-[#07121b] p-1" role="group" aria-label="Workspace mode">
             <button onClick={() => setModeSafely('simulation')} aria-pressed={mode === 'simulation'} className={`rounded-md px-3 py-1.5 text-[10px] font-semibold tracking-wide transition ${mode === 'simulation' ? 'bg-cyan-400/15 text-cyan-200 shadow-inner' : 'text-slate-500 hover:text-slate-200'}`}>SCENARIO SIMULATION</button>
-            <button onClick={() => setModeSafely('live')} aria-pressed={mode === 'live'} className={`rounded-md px-3 py-1.5 text-[10px] font-semibold tracking-wide transition ${mode === 'live' ? 'bg-emerald-400/15 text-emerald-200 shadow-inner' : 'text-slate-500 hover:text-slate-200'}`}>LIVE INDRA</button>
+            <button onClick={() => setModeSafely('live')} aria-pressed={mode === 'live'} className={`rounded-md px-3 py-1.5 text-[10px] font-semibold tracking-wide transition ${mode === 'live' ? 'bg-emerald-400/15 text-emerald-200 shadow-inner' : 'text-slate-500 hover:text-slate-200'}`}>LIVE INDRAM</button>
           </div>
           {mode === 'simulation' ? (
             <span className="inline-flex items-center gap-1.5 rounded-md border border-amber-300/20 bg-amber-300/10 px-2.5 py-2 text-[9px] font-bold tracking-wide text-amber-200"><AlertTriangle size={11} /> SYNTHETIC DATA · NOT LIVE</span>
           ) : (
             <span className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-2 text-[9px] font-bold tracking-wide ${liveStatus === 'error' ? 'border-rose-300/25 bg-rose-300/10 text-rose-300' : 'border-emerald-300/20 bg-emerald-300/10 text-emerald-200'}`}>
-              {liveStatus === 'error' ? <WifiOff size={11} /> : <RadioTower size={11} />}{liveStatus === 'error' ? 'API UNAVAILABLE' : liveStatus === 'loading' ? 'FETCHING INDRA' : 'INDRA API'}
+              {liveStatus === 'error' ? <WifiOff size={11} /> : <RadioTower size={11} />}{liveStatus === 'error' ? 'API UNAVAILABLE' : liveStatus === 'loading' ? 'FETCHING INDRAM' : 'INDRAM API'}
             </span>
           )}
         </div>
@@ -251,8 +251,8 @@ export default function ResqverseWorkspace() {
             <div className="mt-2 flex items-start gap-2 rounded-lg border border-white/10 bg-[#07131d] px-3 py-2 text-[10px] leading-5 text-slate-400">
               <MapPinned size={13} className="mt-0.5 shrink-0 text-cyan-300" />
               {selectedLiveEvent
-                ? 'The marker and any boundary outline come from the selected INDRA event. This coordinate frame contains no synthetic streets, terrain, population or response assets.'
-                : 'Live view contains no scenario fixtures. Select an event from the incident list when the INDRA API returns one.'}
+                ? 'The marker and any boundary outline come from the selected INDRAM event. This coordinate frame contains no synthetic streets, terrain, population or response assets.'
+                : 'Live view contains no scenario fixtures. Select an event from the incident list when the INDRAM API returns one.'}
             </div>
           )}
         </section>
@@ -322,11 +322,11 @@ export default function ResqverseWorkspace() {
           ) : (
             <>
               <section className={`${panel} p-3.5`}>
-                <div className="mb-3 flex items-center justify-between"><div><p className={eyebrow}>INDRA source of truth</p><h2 className="mt-1 text-[13px] font-semibold text-white">Incident events</h2></div><button onClick={() => setLiveRefreshTick((tick) => tick + 1)} title="Refresh live events" className="rounded-md border border-white/10 p-2 text-slate-300 hover:bg-white/5"><RefreshCw size={13} /></button></div>
+                <div className="mb-3 flex items-center justify-between"><div><p className={eyebrow}>INDRAM source of truth</p><h2 className="mt-1 text-[13px] font-semibold text-white">Incident events</h2></div><button onClick={() => setLiveRefreshTick((tick) => tick + 1)} title="Refresh live events" className="rounded-md border border-white/10 p-2 text-slate-300 hover:bg-white/5"><RefreshCw size={13} /></button></div>
                 <div className="mb-3 flex items-center justify-between text-[9px] text-slate-500"><span className="inline-flex items-center gap-1.5">{connected ? <Wifi size={11} className="text-emerald-300" /> : <WifiOff size={11} className="text-slate-500" />}{connected ? 'Shared WebSocket connected' : 'WebSocket disconnected'}</span><span>API window · last 7 days</span></div>
-                {liveStatus === 'loading' && <div className="rounded-lg border border-white/[0.07] bg-[#07131d] p-4 text-center text-[10px] text-slate-400">Loading events from the INDRA API…</div>}
-                {liveStatus === 'error' && <div className="rounded-lg border border-rose-300/20 bg-rose-300/[0.06] p-3"><p className="flex items-center gap-2 text-[11px] font-semibold text-rose-200"><WifiOff size={13} />Live INDRA backend unavailable</p><p className="mt-1.5 break-words text-[10px] leading-5 text-rose-100/60">{liveError}</p><p className="mt-2 text-[9px] text-slate-500">No synthetic incidents have been substituted.</p></div>}
-                {liveStatus === 'ready' && liveEvents.length === 0 && <div className="rounded-lg border border-white/[0.07] bg-[#07131d] p-4 text-center"><CircleDot size={17} className="mx-auto text-slate-600" /><p className="mt-2 text-[11px] font-medium text-slate-300">No events returned</p><p className="mt-1 text-[9px] text-slate-500">The INDRA API returned an empty event list for this window.</p></div>}
+                {liveStatus === 'loading' && <div className="rounded-lg border border-white/[0.07] bg-[#07131d] p-4 text-center text-[10px] text-slate-400">Loading events from the INDRAM API…</div>}
+                {liveStatus === 'error' && <div className="rounded-lg border border-rose-300/20 bg-rose-300/[0.06] p-3"><p className="flex items-center gap-2 text-[11px] font-semibold text-rose-200"><WifiOff size={13} />Live INDRAM backend unavailable</p><p className="mt-1.5 break-words text-[10px] leading-5 text-rose-100/60">{liveError}</p><p className="mt-2 text-[9px] text-slate-500">No synthetic incidents have been substituted.</p></div>}
+                {liveStatus === 'ready' && liveEvents.length === 0 && <div className="rounded-lg border border-white/[0.07] bg-[#07131d] p-4 text-center"><CircleDot size={17} className="mx-auto text-slate-600" /><p className="mt-2 text-[11px] font-medium text-slate-300">No events returned</p><p className="mt-1 text-[9px] text-slate-500">The INDRAM API returned an empty event list for this window.</p></div>}
                 {liveStatus === 'ready' && liveEvents.length > 0 && <div className="max-h-[340px] space-y-1.5 overflow-y-auto pr-1">
                   {liveEvents.map((event) => <button key={event.id} onClick={() => setSelectedLiveEventId(event.id)} aria-pressed={selectedLiveEventId === event.id} className={`w-full rounded-lg border p-2.5 text-left transition ${selectedLiveEventId === event.id ? 'border-cyan-300/35 bg-cyan-300/[0.08]' : 'border-white/[0.07] bg-[#07131d] hover:bg-white/[0.04]'}`}>
                     <div className="flex items-center justify-between gap-2"><span className="truncate text-[10px] font-semibold text-slate-100">{event.event_code || event.eventType}</span><span className={statusPill(event.severity)}>{event.severity}</span></div>
@@ -337,7 +337,7 @@ export default function ResqverseWorkspace() {
 
               <section className={`${panel} p-3.5`}>
                 <div className="mb-2 flex items-center justify-between"><p className={eyebrow}>Selected event · API data</p><Crosshair size={14} className="text-cyan-300" /></div>
-                {!selectedLiveEvent && <p className="text-[10px] leading-5 text-slate-500">Select an event returned by INDRA to inspect its real identity, verification state and available geometry.</p>}
+                {!selectedLiveEvent && <p className="text-[10px] leading-5 text-slate-500">Select an event returned by INDRAM to inspect its real identity, verification state and available geometry.</p>}
                 {selectedLiveEvent && <>
                   <h3 className="text-[12px] font-semibold text-white">{selectedLiveEvent.eventType}</h3>
                   <p className="mt-1 font-mono text-[9px] text-slate-500">{selectedLiveEvent.event_code} · {selectedLiveEvent.id}</p>
@@ -366,7 +366,7 @@ export default function ResqverseWorkspace() {
           <div className="mt-2 flex justify-between text-[8px] uppercase tracking-wider text-slate-600"><span>Initial state</span><span>Rising river threshold</span><span>Maximum scenario level</span></div>
         </section>
       ) : (
-        <section className={`${panel} flex flex-wrap items-center justify-between gap-2 p-3`}><span className="flex items-center gap-2 text-[10px] text-slate-400"><ShieldCheck size={13} className="text-emerald-300" />Live mode is read-only here. Simulation controls cannot mutate INDRA event records.</span><span className="font-mono text-[9px] text-slate-600">SOURCE: EXISTING INDRA API + SHARED /ws/events</span></section>
+        <section className={`${panel} flex flex-wrap items-center justify-between gap-2 p-3`}><span className="flex items-center gap-2 text-[10px] text-slate-400"><ShieldCheck size={13} className="text-emerald-300" />Live mode is read-only here. Simulation controls cannot mutate INDRAM event records.</span><span className="font-mono text-[9px] text-slate-600">SOURCE: EXISTING INDRAM API + SHARED /ws/events</span></section>
       )}
 
       {notice && mode === 'simulation' && <div role="status" className="flex items-start justify-between gap-3 rounded-lg border border-cyan-300/20 bg-cyan-300/[0.06] px-3 py-2 text-[10px] text-cyan-100"><span>{notice}</span><button onClick={() => setNotice(null)} aria-label="Dismiss notice" className="shrink-0 text-cyan-200/60 hover:text-cyan-100"><X size={13} /></button></div>}

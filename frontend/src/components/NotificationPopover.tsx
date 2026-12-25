@@ -308,7 +308,7 @@ export default function NotificationPopover({ className = '' }: { className?: st
                       : 'No advisory bulletins in force'}
                   </p>
                   <p className="text-xs text-text-muted leading-relaxed max-w-[260px]">
-                    INDRA&apos;s SACHET feed holds no active bulletin from IMD, CWC or a state SDMA for this filter.
+                    INDRAM&apos;s SACHET feed holds no active bulletin from IMD, CWC or a state SDMA for this filter.
                   </p>
                 </div>
               )}

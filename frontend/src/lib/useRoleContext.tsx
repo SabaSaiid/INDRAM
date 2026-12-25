@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * INDRA Platform — Role Perspective Context
+ * INDRAM Platform — Role Perspective Context
  *
  * Allows an Admin to simulate what any other role sees on the platform
  * without signing out or minting a different JWT. Every component that

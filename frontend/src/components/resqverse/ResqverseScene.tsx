@@ -449,7 +449,7 @@ export default function ResqverseScene(props: ResqverseSceneProps) {
       <canvas
         ref={canvasRef}
         className="h-full min-h-[360px] w-full cursor-grab touch-none active:cursor-grabbing"
-        aria-label={props.mode === 'simulation' ? 'Interactive 3D synthetic flood-response district. Drag to orbit, shift-drag to pan, scroll to zoom.' : 'Interactive 3D event focus view using the selected INDRA event coordinates and any supplied boundary geometry.'}
+        aria-label={props.mode === 'simulation' ? 'Interactive 3D synthetic flood-response district. Drag to orbit, shift-drag to pan, scroll to zoom.' : 'Interactive 3D event focus view using the selected INDRAM event coordinates and any supplied boundary geometry.'}
       />
       {webglError && (
         <div className="absolute inset-0 flex items-center justify-center bg-[#07111a]/95 p-6 text-center">
